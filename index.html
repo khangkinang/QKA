@@ -1,33 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <title>Thank You | Connected Coffee</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VéSựKiện</title>
 </head>
 <body>
-    <header>
-        <img src="images/logo.svg" alt="Logo" width="60">
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="index.html#menu">Menu</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
+  <header>
+    <p><strong>VéSựKiện</strong></p>
+    <nav aria-label="Menu chính">
+      <button type="button">Khám phá</button>
+      <button type="button">Sự kiện của tôi</button>
+      <button type="button">Đặt lịch hẹn</button>
+      <button type="button">Đăng nhập</button>
+      <button type="button">Đăng ký</button>
+    </nav>
+  </header>
 
-    <main>
-        <section>
-            <h1>Thank you!</h1>
-            <p>We have received your booking request.</p>
-            <p>We will call you to confirm it.</p>
-            <a href="index.html">Back to the home page</a>
-        </section>
-    </main>
+  <main>
+    <section aria-labelledby="trang-chu">
+      <h1 id="trang-chu">Khám phá sự kiện</h1>
+      <p>Đặt vé sự kiện, giữ chỗ nhanh chóng và tiện lợi.</p>
+      <div role="search">
+        <label for="tim-su-kien">Tìm sự kiện</label>
+        <input type="search" id="tim-su-kien" placeholder="Nhập tên sự kiện">
+        <button type="button">Tìm</button>
+      </div>
+    </section>
 
-    <footer>
-        <p>12 Nguyen Hue, District 1, Ho Chi Minh City</p>
-        <p>Open 7:00 - 22:00</p>
-        <p>&copy; 2026 Connected Coffee</p>
-    </footer>
+    <section aria-labelledby="danh-muc">
+      <h2 id="danh-muc">Danh mục</h2>
+      <button type="button">Tất cả</button>
+      <button type="button">Âm nhạc</button>
+      <button type="button">Nghệ thuật</button>
+      <button type="button">Hội thảo</button>
+      <button type="button">Thể thao</button>
+      <button type="button">Gia đình</button>
+    </section>
+
+    <section aria-labelledby="noi-bat">
+      <h2 id="noi-bat">Sự kiện nổi bật</h2>
+      <article>
+        <!-- Vị trí ảnh sự kiện -->
+        <h3>Đêm nhạc mùa hè</h3>
+        <p><time datetime="2027-07-24">24/07/2027</time> · Nhà hát Hòa Bình</p>
+        <p>350.000 đ</p>
+        <button type="button" aria-label="Xem chi tiết Đêm nhạc mùa hè">Xem chi tiết</button>
+      </article>
+    </section>
+
+    <section aria-labelledby="danh-sach">
+      <h2 id="danh-sach">Danh sách sự kiện</h2>
+      <article>
+        <!-- Vị trí ảnh sự kiện -->
+        <h3>Hòa nhạc giao hưởng</h3>
+        <p><time datetime="2027-07-25">25/07/2027</time> · Nhà hát Thành phố</p>
+        <p>450.000 đ</p>
+        <button type="button" aria-label="Xem chi tiết Hòa nhạc giao hưởng">Xem chi tiết</button>
+      </article>
+      <article>
+        <!-- Vị trí ảnh sự kiện -->
+        <h3>Stand-up Comedy</h3>
+        <p><time datetime="2027-07-30">30/07/2027</time> · Sân khấu 5B</p>
+        <p>200.000 đ</p>
+        <button type="button" aria-label="Xem chi tiết Stand-up Comedy">Xem chi tiết</button>
+      </article>
+
+      <nav aria-label="Phân trang sự kiện">
+        <button type="button" disabled>Trang trước</button>
+        <button type="button" aria-label="Trang 1" aria-current="page">1</button>
+        <button type="button" aria-label="Trang 2">2</button>
+        <button type="button" aria-label="Trang 3">3</button>
+        <button type="button">Trang sau</button>
+      </nav>
+    </section>
+  </main>
 </body>
 </html>
