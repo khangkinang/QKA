@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thêm sự kiện | VéSựKiện</title>
+</head>
+<body>
+  <header>
+    <p><strong>VéSựKiện</strong></p>
+    <nav aria-label="Quay lại trang quản lý">
+      <a href="manager.html#su-kien">Trang quản lý</a>
+      <a href="admin.html#su-kien">Trang quản trị</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Thêm sự kiện</h1>
+    <form>
+      <p><label>Tên sự kiện <input type="text" name="title" required></label></p>
+      <p>
+        <label>Danh mục
+          <select name="category" required>
+            <option value="">Chọn danh mục</option>
+            <option>Âm nhạc</option>
+            <option>Nghệ thuật</option>
+            <option>Hội thảo</option>
+            <option>Thể thao</option>
+            <option>Gia đình</option>
+          </select>
+        </label>
+      </p>
+      <p><label>Mô tả <textarea name="description" rows="5" required></textarea></label></p>
+      <p><label>Ngày diễn ra <input type="date" name="date" required></label></p>
+      <p><label>Giờ bắt đầu <input type="time" name="startTime" required></label></p>
+      <p><label>Địa điểm <input type="text" name="location" required></label></p>
+      <p>
+        <label>Người biểu diễn hoặc khách mời
+          <input type="text" name="performers" placeholder="Ví dụ: Ban nhạc Mùa Hè">
+        </label>
+      </p>
+      <p>
+        <label>Link ảnh sự kiện
+          <input type="url" name="imageUrl" placeholder="https://example.com/anh-su-kien.jpg">
+        </label>
+      </p>
+      <p><label>Giá vé (đ) <input type="number" name="price" min="0" required></label></p>
+      <p><label><input type="checkbox" name="featured"> Sự kiện nổi bật</label></p>
+      <button type="button">Lưu sự kiện</button>
+      <button type="reset">Xóa nội dung nhập</button>
+    </form>
+  </main>
+</body>
+</html>

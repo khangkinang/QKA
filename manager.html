@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang quản lý | VéSựKiện</title>
+</head>
+<body>
+  <header>
+    <p><strong>VéSựKiện</strong> · Ban tổ chức</p>
+    <nav aria-label="Menu quản lý">
+      <a href="#so-ve">Quản lý số vé</a>
+      <a href="#su-kien">Quản lý sự kiện</a>
+      <a href="add-event.html">Thêm sự kiện</a>
+      <button type="button">Đăng xuất</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Trang quản lý</h1>
+    <section id="su-kien">
+      <h2>Quản lý sự kiện</h2>
+      <p><a href="add-event.html">+ Thêm sự kiện</a></p>
+      <table>
+        <caption>Danh sách sự kiện mẫu</caption>
+        <thead>
+          <tr><th scope="col">Sự kiện</th><th scope="col">Thời gian</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Đêm nhạc mùa hè</th>
+            <td><time datetime="2027-07-24T18:30">24/07/2027, 18:30</time></td>
+            <td>Đang mở bán</td>
+            <td><button type="button">Sửa</button> <button type="button">Xóa</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="so-ve">
+      <h2>Quản lý số vé theo khung giờ</h2>
+      <form>
+        <p><label>Sự kiện
+          <select name="eventId" required>
+            <option value="">Chọn sự kiện</option>
+            <option value="1">Đêm nhạc mùa hè</option>
+          </select>
+        </label></p>
+        <p><label>Ngày <input type="date" name="date" required></label></p>
+        <p><label>Giờ bắt đầu <input type="time" name="startTime" required></label></p>
+        <p><label>Số vé mở bán <input type="number" name="capacity" min="1" required></label></p>
+        <button type="button">Lưu khung giờ</button>
+      </form>
+
+      <table>
+        <caption>Số vé theo từng khung giờ mẫu</caption>
+        <thead>
+          <tr><th scope="col">Sự kiện</th><th scope="col">Ngày và giờ</th><th scope="col">Tổng vé</th><th scope="col">Đã đặt</th><th scope="col">Còn lại</th><th scope="col">Trạng thái</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Đêm nhạc mùa hè</th>
+            <td><time datetime="2027-07-24T18:30">24/07/2027, 18:30</time></td>
+            <td>300</td><td>180</td><td>120</td><td>Còn chỗ</td>
+          </tr>
+          <tr>
+            <th scope="row">Đêm nhạc mùa hè</th>
+            <td><time datetime="2027-07-24T19:30">24/07/2027, 19:30</time></td>
+            <td>300</td><td>300</td><td>0</td><td>Đã đầy</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
