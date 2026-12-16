@@ -1,79 +1,811 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Ticket</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QKA — Trang chủ Concert, Sự kiện &amp; Yêu thích</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <p><strong>Event Ticket</strong></p>
-    <nav aria-label="Menu chính">
-      <button type="button">Khám phá</button>
-      <button type="button">Sự kiện của tôi</button>
-      <button type="button">Đặt lịch hẹn</button>
-      <button type="button">Đăng nhập</button>
-      <button type="button">Đăng ký</button>
-    </nav>
+  <!-- Pure-CSS View State: Trang chủ vs Yêu thích -->
+  <input class="sr-radio" type="radio" name="qka-view" id="view-home" checked />
+  <input class="sr-radio" type="radio" name="qka-view" id="view-favorites" />
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <label for="view-home" class="brand-logo" title="Trang chủ QKA">
+        <img src="images/qka-logo-navy.png" alt="QKA Ticket Logo" />
+      </label>
+
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <label for="view-home" class="nav-pill">Trang chủ</label>
+        <a href="#section-concerts" class="nav-pill">Concert</a>
+        <a href="#section-events" class="nav-pill">Sự kiện</a>
+        <label for="view-favorites" class="nav-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+          </svg>
+          Yêu thích
+        </label>
+      </nav>
+
+      <div class="header-actions">
+        <details class="user-menu">
+          <summary>
+            <span class="avatar-badge">MK</span>
+            <span>Ngô Minh Khang</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="user-dropdown">
+            <div class="user-dropdown-head">
+              <div class="user-dropdown-name">Ngô Minh Khang</div>
+              <div class="user-dropdown-email">khang@email.com</div>
+            </div>
+            <label for="view-home" class="user-dropdown-item">Trang chủ Concert &amp; Sự kiện</label>
+            <label for="view-favorites" class="user-dropdown-item">♡ Mục yêu thích (2)</label>
+            <a href="#modal-policy" class="user-dropdown-item">Chính sách &amp; Hỗ trợ</a>
+            <a href="Login.html" class="user-dropdown-item">Đăng xuất</a>
+          </div>
+        </details>
+
+        <a href="#catalog" class="header-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+          </svg>
+          Khám phá vé
+        </a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section aria-labelledby="trang-chu">
-      <h1 id="trang-chu">Khám phá sự kiện</h1>
-      <p>Đặt vé sự kiện, giữ chỗ nhanh chóng và tiện lợi.</p>
-      <div role="search">
-        <label for="tim-su-kien">Tìm sự kiện</label>
-        <input type="search" id="tim-su-kien" placeholder="Nhập tên sự kiện">
-        <button type="button">Tìm</button>
+  <main class="container app-main">
+    <!-- =====================================================
+         VIEW 1: TRANG CHỦ (CONCERT & SỰ KIỆN)
+         ===================================================== -->
+    <div class="view-section view-home">
+      <!-- Hero Banner -->
+      <section class="hero-banner" aria-label="Giới thiệu QKA">
+        <div>
+          <div class="hero-eyebrow">LIVE MUSIC • MỞ BÁN CONCERT 2026</div>
+          <h1 class="hero-title">SÂN KHẤU ĐANG CHỜ BẠN.</h1>
+          <p class="hero-subtitle">
+            Mua vé concert, fan meeting, liveshow và triển lãm chính thức. Chọn hạng vé, giữ chỗ trong vài bước.
+          </p>
+
+          <form class="hero-search" action="#catalog" method="get">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="text" placeholder="Tìm nghệ sĩ, sự kiện, thành phố..." aria-label="Tìm nghệ sĩ hoặc sự kiện" />
+            <a href="#catalog" class="btn-gradient">Tìm vé</a>
+          </form>
+
+          <div class="hero-trends">
+            <span class="trend-label">Xu hướng:</span>
+            <label for="f-concert" class="trend-chip">#SpaceSpeakers</label>
+            <label for="f-concert" class="trend-chip">#UPRIZE</label>
+            <label for="f-liveshow" class="trend-chip">#Liveshow</label>
+            <label for="f-all" class="trend-chip">#HàNội</label>
+            <label for="f-all" class="trend-chip">#TP.HCM</label>
+          </div>
+
+          <div class="hero-trust">
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              Vé chính hãng 100%
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+              </svg>
+              Đặt giữ chỗ tức thì
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.07 3h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L9 10.9a16 16 0 0 0 4.1 4.1l1.26-1.32a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
+              </svg>
+              Hỗ trợ 24/7
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-posters">
+          <div class="hero-poster-stack">
+            <a href="#section-concerts" class="hero-poster-card">
+              <span class="poster-badge badge-hot">HOT</span>
+              <img src="images/posters/hien-dien.png" alt="UPRIZE Concert: Hiện Diện" />
+            </a>
+            <a href="#section-events" class="hero-poster-card">
+              <span class="poster-badge badge-warn">SẮP CHÁY VÉ</span>
+              <img src="images/posters/bao-tang-pho.png" alt="Bảo Tàng Phở Việt Nam" />
+            </a>
+          </div>
+          <a href="#section-events" class="hero-poster-card hero-poster-tall">
+            <span class="poster-badge badge-new">MỚI</span>
+            <img src="images/posters/signature-douyin.png" alt="Signature Douyin II Workshop" />
+          </a>
+        </div>
+      </section>
+
+      <!-- Filter + Catalog Section -->
+      <div id="catalog" style="display: flex; flex-direction: column; gap: 28px;">
+        <!-- Pure-CSS Filter Radios -->
+        <input class="sr-radio" type="radio" name="qka-filter" id="f-all" checked />
+        <input class="sr-radio" type="radio" name="qka-filter" id="f-concert" />
+        <input class="sr-radio" type="radio" name="qka-filter" id="f-event" />
+        <input class="sr-radio" type="radio" name="qka-filter" id="f-liveshow" />
+        <input class="sr-radio" type="radio" name="qka-filter" id="f-fanmeeting" />
+        <input class="sr-radio" type="radio" name="qka-filter" id="f-workshop" />
+        <input class="sr-radio" type="radio" name="qka-filter" id="f-exhibition" />
+        <input class="sr-radio" type="radio" name="qka-filter" id="f-entertainment" />
+
+        <!-- Filter Bar -->
+        <section class="filter-bar" aria-label="Bộ lọc Concert và Sự kiện">
+          <div class="filter-top">
+            <div class="filter-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+                <line x1="2" y1="14" x2="6" y2="14" />
+                <line x1="10" y1="8" x2="14" y2="8" />
+                <line x1="18" y1="16" x2="22" y2="16" />
+              </svg>
+              Lọc Concert &amp; Sự kiện
+            </div>
+
+            <div class="seg-group" role="tablist" aria-label="Nhóm chương trình">
+              <label for="f-all" class="seg-btn">Tất cả <span class="seg-count">7</span></label>
+              <label for="f-concert" class="seg-btn">Concert <span class="seg-count">3</span></label>
+              <label for="f-event" class="seg-btn">Sự kiện <span class="seg-count">4</span></label>
+            </div>
+          </div>
+
+          <div class="filter-bottom">
+            <div class="cat-pills">
+              <label for="f-all" class="cat-pill">Tất cả</label>
+              <label for="f-concert" class="cat-pill">Concert</label>
+              <label for="f-liveshow" class="cat-pill">Liveshow</label>
+              <label for="f-fanmeeting" class="cat-pill">Fan meeting</label>
+              <label for="f-workshop" class="cat-pill">Workshop</label>
+              <label for="f-exhibition" class="cat-pill">Triển lãm</label>
+              <label for="f-entertainment" class="cat-pill">Sự kiện khác</label>
+            </div>
+
+            <div class="filter-selects">
+              <select class="filter-select" aria-label="Lọc theo địa điểm">
+                <option value="">Địa điểm: Tất cả</option>
+                <option value="hcm">TP. Hồ Chí Minh</option>
+                <option value="hn">Hà Nội</option>
+                <option value="dn">Đà Nẵng</option>
+              </select>
+              <select class="filter-select" aria-label="Lọc theo thời gian">
+                <option value="">Thời gian: Sắp diễn ra</option>
+                <option value="month">Trong tháng này</option>
+                <option value="next">Tháng tới</option>
+              </select>
+              <select class="filter-select" aria-label="Lọc theo mức giá">
+                <option value="">Giá vé: Mọi mức giá</option>
+                <option value="low">Dưới 500.000 đ</option>
+                <option value="mid">500.000 đ – 1.000.000 đ</option>
+                <option value="high">Trên 1.000.000 đ</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 1: Concert -->
+        <section id="section-concerts" class="catalog-section">
+          <div class="section-header">
+            <div class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="section-title">Concert</h2>
+              <p class="section-desc">Đêm nhạc quy mô lớn, nhiều hạng vé theo khu vực sân khấu</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <!-- Concert Card 1 -->
+            <article class="ticket-card" data-cat="concert">
+              <div class="ticket-poster-wrap">
+                <img src="images/posters/hien-dien.png" alt="UPRIZE Concert: Hiện Diện" />
+                <div class="date-pill"><strong>12</strong><span>Thg 12</span></div>
+                <input class="sr-radio fav-check" type="checkbox" id="fav-hien-dien" checked />
+                <label class="fav-toggle" for="fav-hien-dien" title="Lưu vào Yêu thích" aria-label="Yêu thích UPRIZE Concert: Hiện Diện">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+                  </svg>
+                </label>
+                <span class="urgency-tag badge-hot">HOT SHOW</span>
+              </div>
+              <div class="stub-divider"></div>
+              <div class="ticket-body">
+                <h3 class="ticket-title">UPRIZE Concert: Hiện Diện</h3>
+                <div class="ticket-meta">
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>19:00 • 10.12.2026</span>
+                  </div>
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Cung Điền kinh Mỹ Đình</span>
+                  </div>
+                </div>
+                <div class="ticket-progress">
+                  <div class="progress-left">
+                    <span class="progress-pct">Đã bán 82%</span>
+                    <span class="seg-blocks" aria-hidden="true">
+                      <span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block"></span><span class="seg-block"></span>
+                    </span>
+                  </div>
+                  <span>2.460 / 3.000 vé</span>
+                </div>
+                <div class="ticket-foot">
+                  <div>
+                    <div class="price-caption">Từ</div>
+                    <div class="price-value">1.200.000 đ</div>
+                  </div>
+                  <a href="#modal-ticket" class="btn-navy">Đặt vé</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Concert Card 2 -->
+            <article class="ticket-card" data-cat="concert">
+              <div class="ticket-poster-wrap">
+                <img src="images/posters/kosmik.png" alt="KOSMIK: SpaceSpeakers Live Concert Homecoming" />
+                <div class="date-pill"><strong>12</strong><span>Thg 12</span></div>
+                <input class="sr-radio fav-check" type="checkbox" id="fav-kosmik" />
+                <label class="fav-toggle" for="fav-kosmik" title="Lưu vào Yêu thích" aria-label="Yêu thích KOSMIK">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+                  </svg>
+                </label>
+                <span class="urgency-tag badge-warn">SẮP CHÁY VÉ</span>
+              </div>
+              <div class="stub-divider"></div>
+              <div class="ticket-body">
+                <h3 class="ticket-title">KOSMIK: SpaceSpeakers Live Concert Homecoming</h3>
+                <div class="ticket-meta">
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>18:00 • 12.12.2026</span>
+                  </div>
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>VEC Triển lãm Việt Nam</span>
+                  </div>
+                </div>
+                <div class="ticket-progress">
+                  <div class="progress-left">
+                    <span class="progress-pct">Đã bán 53%</span>
+                    <span class="seg-blocks" aria-hidden="true">
+                      <span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span>
+                    </span>
+                  </div>
+                  <span>1.320 / 2.500 vé</span>
+                </div>
+                <div class="ticket-foot">
+                  <div>
+                    <div class="price-caption">Từ</div>
+                    <div class="price-value">1.200.000 đ</div>
+                  </div>
+                  <a href="#modal-ticket" class="btn-navy">Đặt vé</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Concert Card 3 (Liveshow) -->
+            <article class="ticket-card" data-cat="liveshow">
+              <div class="ticket-poster-wrap">
+                <img src="images/posters/dong-chay-thanh-am.png" alt="Liveshow 35 năm Dòng Chảy Thanh Âm" />
+                <div class="date-pill"><strong>10</strong><span>Thg 1</span></div>
+                <input class="sr-radio fav-check" type="checkbox" id="fav-dong-chay" checked />
+                <label class="fav-toggle" for="fav-dong-chay" title="Lưu vào Yêu thích" aria-label="Yêu thích Liveshow 35 năm Dòng Chảy Thanh Âm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+                  </svg>
+                </label>
+                <span class="urgency-tag badge-info">CÒN ÍT VÉ</span>
+              </div>
+              <div class="stub-divider"></div>
+              <div class="ticket-body">
+                <h3 class="ticket-title">Liveshow 35 năm Dòng Chảy Thanh Âm</h3>
+                <div class="ticket-meta">
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>19:30 • 10.01.2026</span>
+                  </div>
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Nhà hát Hòa Bình, TP.HCM</span>
+                  </div>
+                </div>
+                <div class="ticket-progress">
+                  <div class="progress-left">
+                    <span class="progress-pct">Đã bán 41%</span>
+                    <span class="seg-blocks" aria-hidden="true">
+                      <span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span>
+                    </span>
+                  </div>
+                  <span>492 / 1.200 vé</span>
+                </div>
+                <div class="ticket-foot">
+                  <div>
+                    <div class="price-caption">Từ</div>
+                    <div class="price-value">700.000 đ</div>
+                  </div>
+                  <a href="#modal-ticket" class="btn-navy">Đặt vé</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Spotlight Countdown Banner -->
+        <section id="spotlight" class="spotlight-banner" aria-label="Sự kiện tâm điểm">
+          <div class="spotlight-media">
+            <img src="images/posters/kosmik.png" alt="Siêu Show SpaceSpeakers Live Concert 2026" />
+          </div>
+          <div>
+            <div class="spotlight-eyebrow">SỰ KIỆN TÂM ĐIỂM • SẮP DIỄN RA</div>
+            <div class="countdown-row">
+              <span>MỞ BÁN TRONG:</span>
+              <span class="countdown-chip">01 Ngày : 14 Giờ : 30 Phút</span>
+            </div>
+            <h2 class="spotlight-title">SIÊU SHOW SPACESPEAKERS LIVE CONCERT 2026</h2>
+            <a href="#modal-ticket" class="btn-sky">Săn vé ngay</a>
+          </div>
+        </section>
+
+        <!-- Section 2: Sự kiện -->
+        <section id="section-events" class="catalog-section">
+          <div class="section-header">
+            <div class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="section-title">Sự kiện</h2>
+              <p class="section-desc">Fan meeting, workshop, triển lãm và chương trình giải trí đồng hành</p>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <!-- Event 1 -->
+            <article class="ticket-card" data-cat="fanmeeting">
+              <div class="ticket-poster-wrap">
+                <img src="images/posters/so-what.png" alt="UPRIZE 1st EP: 3000000 WHAT!!" />
+                <div class="date-pill"><strong>30</strong><span>Thg 3</span></div>
+                <input class="sr-radio fav-check" type="checkbox" id="fav-sowhat" />
+                <label class="fav-toggle" for="fav-sowhat" title="Lưu vào Yêu thích" aria-label="Yêu thích UPRIZE 1st EP">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+                  </svg>
+                </label>
+                <span class="urgency-tag badge-new">MỚI</span>
+              </div>
+              <div class="stub-divider"></div>
+              <div class="ticket-body">
+                <h3 class="ticket-title">UPRIZE 1st EP: 3000000 WHAT!!</h3>
+                <div class="ticket-meta">
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>19:00 • 10.12.2026</span>
+                  </div>
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Cung Điền kinh Mỹ Đình, Hà Nội</span>
+                  </div>
+                </div>
+                <div class="ticket-foot">
+                  <div>
+                    <div class="price-caption">Trải nghiệm</div>
+                    <div class="price-value">790.000 đ</div>
+                  </div>
+                  <a href="#modal-ticket" class="btn-navy">Đặt vé</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event 2 -->
+            <article class="ticket-card" data-cat="entertainment">
+              <div class="ticket-poster-wrap">
+                <img src="images/posters/xuan-phat-tai.png" alt="Gặp Nhau Cuối Năm: Xuân Phát Tài 17" />
+                <div class="date-pill"><strong>24</strong><span>Thg 1</span></div>
+                <input class="sr-radio fav-check" type="checkbox" id="fav-xpt" />
+                <label class="fav-toggle" for="fav-xpt" title="Lưu vào Yêu thích" aria-label="Yêu thích Xuân Phát Tài 17">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+                  </svg>
+                </label>
+                <span class="urgency-tag badge-info">CÒN VÉ</span>
+              </div>
+              <div class="stub-divider"></div>
+              <div class="ticket-body">
+                <h3 class="ticket-title">Gặp Nhau Cuối Năm: Xuân Phát Tài 17</h3>
+                <div class="ticket-meta">
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>19:00 • 12.12.2026</span>
+                  </div>
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Trung tâm Hội nghị Quốc gia</span>
+                  </div>
+                </div>
+                <div class="ticket-foot">
+                  <div>
+                    <div class="price-caption">Từ đồng hạng</div>
+                    <div class="price-value">800.000 đ</div>
+                  </div>
+                  <a href="#modal-ticket" class="btn-navy">Đặt vé</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event 3 -->
+            <article class="ticket-card" data-cat="workshop">
+              <div class="ticket-poster-wrap">
+                <img src="images/posters/signature-douyin.png" alt="Signature Douyin II - Makeup Workshop" />
+                <div class="date-pill"><strong>07</strong><span>Thg 8</span></div>
+                <input class="sr-radio fav-check" type="checkbox" id="fav-douyin" />
+                <label class="fav-toggle" for="fav-douyin" title="Lưu vào Yêu thích" aria-label="Yêu thích Signature Douyin II">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+                  </svg>
+                </label>
+                <span class="urgency-tag badge-dark">ĐÃ BÁN 78%</span>
+              </div>
+              <div class="stub-divider"></div>
+              <div class="ticket-body">
+                <h3 class="ticket-title">Signature Douyin II - Makeup Workshop</h3>
+                <div class="ticket-meta">
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>15:00 • 12.12.2026</span>
+                  </div>
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Capella Pavilion, TP.HCM</span>
+                  </div>
+                </div>
+                <div class="ticket-foot">
+                  <div>
+                    <div class="price-caption">Từ đồng hạng</div>
+                    <div class="price-value">1.000.000 đ</div>
+                  </div>
+                  <a href="#modal-ticket" class="btn-navy">Đặt vé</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Event 4 -->
+            <article class="ticket-card" data-cat="exhibition">
+              <div class="ticket-poster-wrap">
+                <img src="images/posters/bao-tang-pho.png" alt="Bảo Tàng Phở - Bảo tàng ẩm thực đầu tiên tại Việt Nam" />
+                <div class="date-pill"><strong>01</strong><span>Thg 9</span></div>
+                <input class="sr-radio fav-check" type="checkbox" id="fav-pho" />
+                <label class="fav-toggle" for="fav-pho" title="Lưu vào Yêu thích" aria-label="Yêu thích Bảo Tàng Phở">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+                  </svg>
+                </label>
+                <span class="urgency-tag badge-dark">ĐÃ MỞ BÁN VÉ</span>
+              </div>
+              <div class="stub-divider"></div>
+              <div class="ticket-body">
+                <h3 class="ticket-title">Bảo Tàng Phở - Bảo tàng ẩm thực đầu tiên tại Việt Nam</h3>
+                <div class="ticket-meta">
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>09:30 • 10.01.2026</span>
+                  </div>
+                  <div class="meta-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Nhà hát Lớn, TP.HCM</span>
+                  </div>
+                </div>
+                <div class="ticket-foot">
+                  <div>
+                    <div class="price-caption">Từ đồng hạng</div>
+                    <div class="price-value">120.000 đ</div>
+                  </div>
+                  <a href="#modal-ticket" class="btn-navy">Đặt vé</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
       </div>
-    </section>
 
-    <section aria-labelledby="danh-muc">
-      <h2 id="danh-muc">Danh mục</h2>
-      <button type="button">Tất cả</button>
-      <button type="button">Âm nhạc</button>
-      <button type="button">Nghệ thuật</button>
-      <button type="button">Hội thảo</button>
-      <button type="button">Thể thao</button>
-      <button type="button">Gia đình</button>
-    </section>
+      <!-- Khám phá theo Thành phố -->
+      <section id="cities">
+        <h2 class="city-section-title">Khám phá theo Thành phố</h2>
+        <div class="city-grid">
+          <a href="#catalog" class="city-card">
+            <img class="city-thumb" src="images/posters/dong-chay-thanh-am.png" alt="TP. Hồ Chí Minh" />
+            <div>
+              <div class="city-name">TP. Hồ Chí Minh</div>
+              <div class="city-count">18 show</div>
+            </div>
+          </a>
+          <a href="#catalog" class="city-card">
+            <img class="city-thumb" src="images/posters/hien-dien.png" alt="Hà Nội" />
+            <div>
+              <div class="city-name">Hà Nội</div>
+              <div class="city-count">14 show</div>
+            </div>
+          </a>
+          <a href="#catalog" class="city-card">
+            <img class="city-thumb" src="images/posters/signature-douyin.png" alt="Đà Nẵng" />
+            <div>
+              <div class="city-name">Đà Nẵng</div>
+              <div class="city-count">6 show</div>
+            </div>
+          </a>
+          <a href="#catalog" class="city-card">
+            <img class="city-thumb" src="images/posters/bao-tang-pho.png" alt="Đà Lạt" />
+            <div>
+              <div class="city-name">Đà Lạt</div>
+              <div class="city-count">8 show</div>
+            </div>
+          </a>
+        </div>
+      </section>
 
-    <section aria-labelledby="noi-bat">
-      <h2 id="noi-bat">Sự kiện nổi bật</h2>
-      <article>
-        <!-- Vị trí ảnh sự kiện -->
-        <h3>Đêm nhạc mùa hè</h3>
-        <p><time datetime="2027-07-24">24/07/2027</time> · Nhà hát Hòa Bình</p>
-        <p>350.000 đ</p>
-        <button type="button" aria-label="Xem chi tiết Đêm nhạc mùa hè">Xem chi tiết</button>
-      </article>
-    </section>
+      <!-- 3-Step Strip -->
+      <section class="steps-strip" aria-label="Quy trình đặt vé">
+        <div class="step-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          1. Chọn sự kiện
+        </div>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <div class="step-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          2. Chọn hạng vé &amp; Thanh toán an toàn
+        </div>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <div class="step-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg>
+          3. Nhận vé điện tử QR
+        </div>
+      </section>
+    </div>
 
-    <section aria-labelledby="danh-sach">
-      <h2 id="danh-sach">Danh sách sự kiện</h2>
-      <article>
-        <!-- Vị trí ảnh sự kiện -->
-        <h3>Hòa nhạc giao hưởng</h3>
-        <p><time datetime="2027-07-25">25/07/2027</time> · Nhà hát Thành phố</p>
-        <p>450.000 đ</p>
-        <button type="button" aria-label="Xem chi tiết Hòa nhạc giao hưởng">Xem chi tiết</button>
-      </article>
-      <article>
-        <!-- Vị trí ảnh sự kiện -->
-        <h3>Stand-up Comedy</h3>
-        <p><time datetime="2027-07-30">30/07/2027</time> · Sân khấu 5B</p>
-        <p>200.000 đ</p>
-        <button type="button" aria-label="Xem chi tiết Stand-up Comedy">Xem chi tiết</button>
-      </article>
+    <!-- =====================================================
+         VIEW 2: MỤC YÊU THÍCH (FAVORITES)
+         ===================================================== -->
+    <div class="view-section view-favorites">
+      <div>
+        <label for="view-home" class="back-btn">← Quay lại Trang chủ</label>
+        <div class="favorites-top">
+          <div>
+            <div class="fav-eyebrow">DANH SÁCH ĐÃ LƯU • NGÔ MINH KHANG</div>
+            <h1 class="fav-heading">Mục yêu thích</h1>
+            <p class="fav-subtitle">Lưu giữ các Concert và Sự kiện bạn quan tâm để theo dõi giờ mở bán và đặt chỗ nhanh chóng.</p>
+          </div>
+          <div class="fav-count-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+            </svg>
+            2 sự kiện đã lưu
+          </div>
+        </div>
+      </div>
 
-      <nav aria-label="Phân trang sự kiện">
-        <button type="button" disabled>Trang trước</button>
-        <button type="button" aria-label="Trang 1" aria-current="page">1</button>
-        <button type="button" aria-label="Trang 2">2</button>
-        <button type="button" aria-label="Trang 3">3</button>
-        <button type="button">Trang sau</button>
-      </nav>
-    </section>
+      <div class="grid-3">
+        <!-- Favorite 1 -->
+        <article class="ticket-card">
+          <div class="ticket-poster-wrap">
+            <img src="images/posters/hien-dien.png" alt="UPRIZE Concert: Hiện Diện" />
+            <div class="date-pill"><strong>12</strong><span>Thg 12</span></div>
+            <input class="sr-radio fav-check" type="checkbox" id="fav-saved-1" checked />
+            <label class="fav-toggle" for="fav-saved-1" title="Bỏ yêu thích" aria-label="Bỏ yêu thích UPRIZE Concert: Hiện Diện">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+              </svg>
+            </label>
+            <span class="urgency-tag badge-hot">HOT SHOW</span>
+          </div>
+          <div class="stub-divider"></div>
+          <div class="ticket-body">
+            <h3 class="ticket-title">UPRIZE Concert: Hiện Diện</h3>
+            <div class="ticket-meta">
+              <div class="meta-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>19:00 • 10.12.2026</span>
+              </div>
+              <div class="meta-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Cung Điền kinh Mỹ Đình</span>
+              </div>
+            </div>
+            <div class="ticket-progress">
+              <div class="progress-left">
+                <span class="progress-pct">Đã bán 82%</span>
+                <span class="seg-blocks" aria-hidden="true">
+                  <span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block"></span><span class="seg-block"></span>
+                </span>
+              </div>
+              <span>2.460 / 3.000 vé</span>
+            </div>
+            <div class="ticket-foot">
+              <div>
+                <div class="price-caption">Từ</div>
+                <div class="price-value">1.200.000 đ</div>
+              </div>
+              <a href="#modal-ticket" class="btn-navy">Đặt vé</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Favorite 2 -->
+        <article class="ticket-card">
+          <div class="ticket-poster-wrap">
+            <img src="images/posters/dong-chay-thanh-am.png" alt="Liveshow 35 năm Dòng Chảy Thanh Âm" />
+            <div class="date-pill"><strong>10</strong><span>Thg 1</span></div>
+            <input class="sr-radio fav-check" type="checkbox" id="fav-saved-2" checked />
+            <label class="fav-toggle" for="fav-saved-2" title="Bỏ yêu thích" aria-label="Bỏ yêu thích Liveshow 35 năm Dòng Chảy Thanh Âm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-7-4.35-9.33-8.28C.6 9.25 2.4 4.5 6.8 4.5c2.16 0 4.02 1.2 5.2 3 1.18-1.8 3.04-3 5.2-3 4.4 0 6.2 4.75 4.13 8.22C19 16.65 12 21 12 21z" />
+              </svg>
+            </label>
+            <span class="urgency-tag badge-info">CÒN ÍT VÉ</span>
+          </div>
+          <div class="stub-divider"></div>
+          <div class="ticket-body">
+            <h3 class="ticket-title">Liveshow 35 năm Dòng Chảy Thanh Âm</h3>
+            <div class="ticket-meta">
+              <div class="meta-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>19:30 • 10.01.2026</span>
+              </div>
+              <div class="meta-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Nhà hát Hòa Bình, TP.HCM</span>
+              </div>
+            </div>
+            <div class="ticket-progress">
+              <div class="progress-left">
+                <span class="progress-pct">Đã bán 41%</span>
+                <span class="seg-blocks" aria-hidden="true">
+                  <span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block filled"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span><span class="seg-block"></span>
+                </span>
+              </div>
+              <span>492 / 1.200 vé</span>
+            </div>
+            <div class="ticket-foot">
+              <div>
+                <div class="price-caption">Từ</div>
+                <div class="price-value">700.000 đ</div>
+              </div>
+              <a href="#modal-ticket" class="btn-navy">Đặt vé</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="favorites-note">
+        <div>
+          <strong>Bạn muốn tìm thêm chương trình mới?</strong>
+          <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">
+            Nhấn biểu tượng trái tim trên bất kỳ thẻ Concert hoặc Sự kiện nào ở Trang chủ để đánh dấu quan tâm.
+          </div>
+        </div>
+        <label for="view-home" class="btn-navy" style="cursor: pointer;">Khám phá tất cả sự kiện</label>
+      </div>
+    </div>
   </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="images/qka-logo-white.png" alt="QKA Logo" />
+          </div>
+          <p class="footer-desc">
+            Nền tảng phân phối vé Concert &amp; Sự kiện chính thức. Đặt vé minh bạch, xác nhận tức thì và lưu trữ vé điện tử QR an toàn.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">KHÁM PHÁ</h3>
+          <ul class="footer-links">
+            <li><label for="view-home">Trang chủ QKA</label></li>
+            <li><a href="#section-concerts">Concert 2026</a></li>
+            <li><a href="#section-events">Fanmeeting &amp; Workshop</a></li>
+            <li><label for="view-favorites">Mục yêu thích</label></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">CHÍNH SÁCH</h3>
+          <ul class="footer-links">
+            <li><a href="#modal-policy">Điều khoản hoạt động</a></li>
+            <li><a href="#modal-policy">Chính sách hủy &amp; đổi vé</a></li>
+            <li><a href="#modal-policy">Bảo mật thông tin</a></li>
+            <li><a href="admin-Concert.html">Cổng Quản trị (Admin)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">HỖ TRỢ KHÁCH HÀNG</h3>
+          <div class="footer-hotline">1900 4918</div>
+          <div class="footer-meta">
+            09:00 – 21:00 (Thứ 2 – Chủ nhật)<br />
+            hotro@qka.vn
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 QKA — Nền tảng đặt vé Concert &amp; Sự kiện chính thức.</span>
+        <span>Pure HTML5 &amp; CSS3</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pure-CSS Modal: Chính sách -->
+  <div id="modal-policy" class="modal-target" role="dialog" aria-modal="true" aria-labelledby="policy-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="policy-title">Chính sách đặt vé &amp; Hỗ trợ QKA</h3>
+        <a href="#" class="modal-close" aria-label="Đóng hộp thoại">×</a>
+      </div>
+      <div class="modal-body">
+        <p>QKA cam kết minh bạch thông tin vé chính hãng từ Ban Tổ Chức:</p>
+        <ul>
+          <li>Vé điện tử QR được cấp ngay sau khi hoàn tất xác nhận giữ chỗ.</li>
+          <li>Không thu phí ẩn ngoài giá niêm yết của từng hạng vé.</li>
+          <li>Hỗ trợ kiểm tra giao dịch và đổi thông tin người tham dự qua hotline <strong>1900 4918</strong>.</li>
+        </ul>
+        <a href="#" class="btn-navy">Đã hiểu</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pure-CSS Modal: Thông tin giữ chỗ (Demo cho gói Trang chủ & Yêu thích) -->
+  <div id="modal-ticket" class="modal-target" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="ticket-modal-title">Thông tin đặt vé Concert &amp; Sự kiện</h3>
+        <a href="#" class="modal-close" aria-label="Đóng hộp thoại">×</a>
+      </div>
+      <div class="modal-body">
+        <p>Gói mã nguồn này được tách riêng cho <strong>Trang chủ (Concert &amp; Sự kiện)</strong> và <strong>Mục yêu thích</strong> thuần HTML5 &amp; CSS3 để push lên GitHub.</p>
+        <ul>
+          <li>Mở cửa đặt chỗ trực tuyến &amp; giữ ghế theo khu vực sân khấu.</li>
+          <li>Nhấn nút <strong>♡</strong> ở góc phải poster để đánh dấu sự kiện yêu thích, hoặc chuyển sang tab <strong>Yêu thích</strong> ở thanh điều hướng trên cùng.</li>
+        </ul>
+        <a href="#" class="btn-navy">Đóng thông báo</a>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
