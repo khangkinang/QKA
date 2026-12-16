@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập / Đăng ký — QKA</title>
+    <link rel="icon" type="image/png" href="images/qka-logo-navy.png" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body class="popup-auth">
+
+    <iframe src="index.html" class="popup-bg" title="Trang chủ (nền)" aria-hidden="true" tabindex="-1"></iframe>
+    <div id="dang-ky" class="popup auth-panel">
+      <a href="index.html" class="popup-backdrop" aria-label="Đóng, về trang chủ" tabindex="-1"></a>
+      <section class="popup-box popup-box-wide" role="dialog" aria-modal="true" aria-labelledby="title-dang-ky">
+        <div class="popup-head">
+          <div>
+            <h1 id="title-dang-ky" class="popup-title">Đăng ký</h1>
+            <p class="popup-sub">Các ô có dấu <span class="req">*</span> là bắt buộc.</p>
+          </div>
+          <a href="index.html" class="popup-close" aria-label="Đóng, về trang chủ"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+        </div>
+
+        <form class="form-stack" action="index.html" method="post" novalidate>
+          <div class="field">
+            <label for="fullname" class="field-label">Họ và tên <span class="req">*</span></label>
+            <input id="fullname" name="fullname" class="input" type="text" autocomplete="name" required placeholder="VD: Nguyễn Văn A" />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="reg-email" class="field-label">Email <span class="req">*</span></label>
+              <input id="reg-email" name="email" class="input" type="email" autocomplete="email" required placeholder="ban@email.com" />
+            </div>
+            <div class="field">
+              <label for="phone" class="field-label">Số điện thoại <span class="req">*</span></label>
+              <input id="phone" name="phone" class="input" type="tel" autocomplete="tel" required placeholder="09xx xxx xxx" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="reg-password" class="field-label">Mật khẩu <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input id="reg-password" name="password" class="input" type="password" autocomplete="new-password" minlength="8" required placeholder="Ít nhất 8 ký tự" />
+              <button type="button" class="pw-toggle" aria-label="Hiện mật khẩu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="strength" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></div>
+            <p class="strength-text">Độ mạnh: Khá · ít nhất 8 ký tự, có chữ hoa, chữ thường và số</p>
+          </div>
+          <!-- Ví dụ trạng thái lỗi: class is-invalid + đoạn field-error. Xóa khi viết JS -->
+          <div class="field">
+            <label for="reg-password2" class="field-label">Nhập lại mật khẩu <span class="req">*</span></label>
+            <div class="pw-wrap">
+              <input id="reg-password2" name="password_confirm" class="input is-invalid" aria-invalid="true" aria-describedby="reg-password2-err" type="password" autocomplete="new-password" required placeholder="Nhập lại giống ô trên" />
+              <button type="button" class="pw-toggle" aria-label="Hiện mật khẩu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p id="reg-password2-err" class="field-error"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Mật khẩu nhập lại không khớp</p>
+          </div>
+          <label class="check check-top"><input type="checkbox" name="agree" required /><span>Tôi đồng ý với <a href="dieu-khoan.html" target="_blank" rel="noopener">Điều khoản sử dụng</a> và <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a></span></label>
+          <button type="submit" class="btn btn-primary btn-lg">Tạo tài khoản</button>
+        </form>
+        <p class="popup__switch">Đã có tài khoản? <a href="#dang-nhap">Đăng nhập</a></p>
+      </section>
+    </div>
+
+    <div id="dang-nhap" class="popup auth-panel auth-panel-default">
+      <a href="index.html" class="popup-backdrop" aria-label="Đóng, về trang chủ" tabindex="-1"></a>
+      <section class="popup-box" role="dialog" aria-modal="true" aria-labelledby="title-dang-nhap">
+        <div class="popup-head">
+          <div>
+            <h1 id="title-dang-nhap" class="popup-title">Đăng nhập</h1>
+            <p class="popup-sub">Dùng email bạn đã đăng ký.</p>
+          </div>
+          <a href="index.html" class="popup-close" aria-label="Đóng, về trang chủ"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+        </div>
+
+        <form class="form-stack" action="index.html" method="post" novalidate>
+          <div class="field">
+            <label for="email" class="field-label">Email</label>
+            <input id="email" name="email" class="input" type="email" autocomplete="email" required placeholder="ban@email.com" />
+          </div>
+          <div class="field">
+            <label for="password" class="field-label">Mật khẩu</label>
+            <div class="pw-wrap">
+              <input id="password" name="password" class="input" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu" />
+              <button type="button" class="pw-toggle" aria-label="Hiện mật khẩu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <div class="form-extra">
+            <label class="check"><input type="checkbox" name="remember" />Ghi nhớ đăng nhập</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Đăng nhập</button>
+        </form>
+        <p class="popup__switch">Chưa có tài khoản? <a href="#dang-ky">Đăng ký ngay</a></p>
+
+        <!-- Tài khoản demo: khi viết JS, bấm nút → điền data-email / data-password vào form -->
+        <div class="demo">
+          <p class="demo__title">TÀI KHOẢN DEMO · BẤM ĐỂ ĐIỀN NHANH</p>
+          <div class="demo__list">
+            <button type="button" class="demo__btn" data-email="admin@email.com" data-password="admin123"><strong>Quản trị viên</strong><span>admin@email.com</span></button>
+            <button type="button" class="demo__btn" data-email="khachhang@email.com" data-password="123456"><strong>Khách hàng</strong><span>khachhang@email.com</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,269 @@
+/* =========================================================
+   admin.css – CSS cho các trang Quản trị
+   (admin-Concert, admin-ThemConcert, admin-Su-Kien, admin-ThemSuKien, admin-Don-Ve)
+   File TỰ ĐỦ: không cần file CSS nào khác.
+   Mọi style nằm trong .qka-admin (class của thẻ <body>)
+   → không ảnh hưởng / không bị ảnh hưởng bởi CSS của các trang khác khi gộp nhóm.
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap");
+.qka-admin {
+  --navy: #0D3B5E;          /* màu chính */
+  --navy-dark: #092B45;     /* hover */
+  --blue: #0B63B5;          /* màu nhấn (nút chính, ảnh đang chọn) */
+  --teal: #0E7490;          /* đường dẫn nhỏ, nhãn chữ in hoa */
+  --tint: #EAF3FB;          /* nền xanh rất nhạt */
+  --soft: #EEF4F8;          /* nền mục menu đang mở */
+  --ink: #0F172A;           /* chữ đậm */
+  --muted: #475569;         /* chữ phụ */
+  --muted-2: #64748B;       /* chữ phụ nhạt */
+  --line: #E2E8F0;          /* viền */
+  --bg: #F8FAFC;            /* nền trang */
+  --danger: #DC2626;
+  --font: "Be Vietnam Pro", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ---------- Reset ---------- */
+.qka-admin, .qka-admin *, .qka-admin *::before, .qka-admin *::after { box-sizing: border-box; }
+body.qka-admin { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.5; font-size: 14px; }
+.qka-admin h1, .qka-admin h2, .qka-admin p { margin: 0; }
+.qka-admin img { max-width: 100%; display: block; }
+.qka-admin a { color: var(--navy); }
+.qka-admin button, .qka-admin input, .qka-admin select, .qka-admin textarea { font: inherit; color: inherit; }
+.qka-admin :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.qka-admin .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.qka-admin .icon { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.qka-admin .price { font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+
+/* ---------- Nút ---------- */
+.qka-admin .btn {
+  height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.qka-admin .btn .icon { width: 15px; height: 15px; }
+.qka-admin .btn:hover { border-color: #CBD5E1; background: var(--bg); }
+.qka-admin .btn--primary { background: linear-gradient(180deg, var(--blue), var(--navy)); border-color: var(--navy); color: #fff; box-shadow: 0 4px 10px rgba(11, 99, 181, 0.25); }
+.qka-admin .btn--primary:hover { background: var(--navy); color: #fff; }
+.qka-admin .btn--danger { color: #B42318; border-color: #FBD5D0; }
+.qka-admin .btn--danger:hover { background: #FEF2F2; }
+.qka-admin .btn--red { background: var(--danger); border-color: var(--danger); color: #fff; }
+.qka-admin .btn--red:hover { background: #B91C1C; color: #fff; }
+.qka-admin .btn--sm { height: 32px; padding: 0 12px; }
+.qka-admin .icon-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; color: #94A3B8; border-radius: 8px; }
+.qka-admin .icon-btn:hover { color: var(--danger); background: #FEF2F2; }
+
+/* ---------- Nhãn trạng thái ---------- */
+.qka-admin .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.qka-admin .badge--green { background: #E3F5EC; color: #13643F; }
+.qka-admin .badge--orange { background: #FEF3DC; color: #8A5200; }
+.qka-admin .badge--red { background: #FDE8E7; color: #A8201A; }
+.qka-admin .badge--gray { background: #EEF1F5; color: var(--muted); }
+
+/* =========================================================
+   KHUNG TRANG: menu trái + nội dung
+   ========================================================= */
+.qka-admin .admin { display: flex; min-height: 100vh; }
+
+/* ---------- Menu trái ---------- */
+.qka-admin .sidebar {
+  width: 220px; flex-shrink: 0; background: #fff; border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+}
+.qka-admin .sidebar-brand { display: block; padding: 18px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.qka-admin .sidebar-brand img { height: 40px; width: auto; }
+.qka-admin .sidebar-tag {
+  display: inline-block; margin-top: 8px; padding: 3px 10px; border: 1px solid #BFD7EA; border-radius: 999px;
+  background: var(--tint); color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+}
+.qka-admin .sidebar-menu { padding: 16px 12px; }
+.qka-admin .sidebar__label { margin: 0 0 6px 10px; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--muted-2); }
+.qka-admin .sidebar__nav { display: flex; flex-direction: column; gap: 6px; }
+.qka-admin .sidebar__nav a {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 14px; border: 1.5px solid transparent;
+  text-decoration: none; font-size: 14px; font-weight: 600; color: var(--muted);
+}
+.qka-admin .sidebar__nav a .icon { width: 17px; height: 17px; color: var(--muted-2); }
+.qka-admin .sidebar__nav a:hover { background: var(--bg); color: var(--ink); }
+.qka-admin .sidebar__nav a[aria-current="page"] { border-color: var(--navy); background: var(--soft); color: var(--navy); font-weight: 800; }
+.qka-admin .sidebar__nav a[aria-current="page"] .icon { color: var(--navy); }
+.qka-admin .sidebar__count {
+  margin-left: auto; min-width: 20px; height: 18px; padding: 0 6px; border-radius: 999px; background: #F1F5F9; color: var(--muted-2);
+  font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+}
+.qka-admin .sidebar__nav a[aria-current="page"] .sidebar__count { background: var(--navy); color: #fff; }
+.qka-admin .sidebar-bottom { margin-top: auto; padding: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.qka-admin .sidebar-home {
+  height: 34px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.qka-admin .sidebar-home .icon { width: 15px; height: 15px; }
+.qka-admin .sidebar-user { background: var(--bg); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.qka-admin .sidebar-user-info { display: flex; align-items: center; gap: 10px; }
+.qka-admin .sidebar-user-info div strong { display: block; font-size: 13px; }
+.qka-admin .sidebar-user-info div span { display: block; font-size: 11px; color: var(--muted-2); }
+.qka-admin .avatar {
+  width: 32px; height: 32px; border-radius: 999px; background: var(--navy); color: #fff; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+}
+.qka-admin .sidebar-logout {
+  height: 32px; border: 1px solid #FBD5D0; border-radius: 10px; background: #fff; color: var(--danger);
+  text-decoration: none; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.qka-admin .sidebar-logout .icon { width: 15px; height: 15px; }
+.qka-admin .sidebar-logout:hover { background: #FEF2F2; color: var(--danger); }
+
+/* ---------- Nội dung ---------- */
+.qka-admin .admin-main { flex: 1; min-width: 0; padding: 24px 40px 40px; display: flex; flex-direction: column; gap: 20px; }
+.qka-admin .admin-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+.qka-admin .crumbs { display: flex; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--teal); text-transform: uppercase; }
+.qka-admin .crumbs a { color: var(--teal); text-decoration: none; }
+.qka-admin .admin-title { margin-top: 4px; font-size: 26px; font-weight: 800; color: var(--navy); }
+.qka-admin .admin-sub { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.qka-admin .admin-head-actions { display: flex; gap: 10px; }
+
+/* ---------- Ô thống kê ---------- */
+.qka-admin .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.qka-admin .stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; }
+.qka-admin .stat-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--tint); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+.qka-admin .stat-icon .icon { width: 20px; height: 20px; }
+.qka-admin .stat__label { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: var(--teal); text-transform: uppercase; }
+.qka-admin .stat__value { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--navy); }
+.qka-admin .stat__sub { font-size: 12px; color: var(--muted-2); }
+
+/* ---------- Thẻ trắng ---------- */
+.qka-admin .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.qka-admin .card--tight { padding: 18px; gap: 14px; }
+.qka-admin .card-head { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.qka-admin .card-title { font-size: 15px; font-weight: 800; color: var(--navy); }
+.qka-admin .card-sub { margin-top: 3px; font-size: 12px; color: var(--muted); }
+
+/* ---------- Thanh tìm kiếm & lọc ---------- */
+.qka-admin .toolbar { display: flex; gap: 12px; align-items: center; }
+.qka-admin .toolbar .select { width: 200px; }
+.qka-admin .search { position: relative; flex: 1; }
+.qka-admin .search .icon { position: absolute; left: 12px; top: 10px; width: 16px; height: 16px; color: var(--muted-2); }
+.qka-admin .search .input { padding-left: 36px; }
+.qka-admin .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.qka-admin .chip {
+  padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+  font-size: 12px; font-weight: 700; text-decoration: none;
+}
+.qka-admin .chip:hover { color: var(--ink); border-color: #CBD5E1; }
+.qka-admin .chip.is-active { background: var(--soft); border-color: var(--navy); color: var(--navy); }
+
+/* ---------- Tab (trang Đơn vé) ---------- */
+.qka-admin .tabs { display: flex; border-bottom: 1px solid var(--line); }
+.qka-admin .tab {
+  padding: 10px 2px; margin-right: 22px; border-bottom: 2.5px solid transparent; text-decoration: none;
+  font-size: 13px; font-weight: 700; color: var(--muted); display: inline-flex; gap: 6px; align-items: center;
+}
+.qka-admin .tab:hover { color: var(--ink); }
+.qka-admin .tab.is-active { color: var(--navy); border-bottom-color: var(--navy); }
+.qka-admin .tab-count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #F1F5F9; color: var(--muted-2); }
+.qka-admin .tab.is-active .tab-count { background: var(--navy); color: #fff; }
+
+/* ---------- Bảng ---------- */
+.qka-admin .table-wrap { border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; position: relative; }
+.qka-admin .table { width: 100%; border-collapse: collapse; }
+.qka-admin .table th {
+  text-align: left; padding: 10px 14px; background: var(--bg); border-bottom: 1px solid var(--line); white-space: nowrap;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted-2); text-transform: uppercase;
+}
+.qka-admin .table td { padding: 12px 14px; border-bottom: 1px solid #F1F5F9; font-size: 13px; vertical-align: middle; }
+.qka-admin .table tbody tr:last-child td { border-bottom: 0; }
+.qka-admin .table tbody tr:hover td { background: #FBFDFF; }
+.qka-admin .table .num { text-align: right; }
+.qka-admin .ev-cell { display: flex; gap: 12px; align-items: center; }
+.qka-admin .ev-cell img { width: 40px; height: 50px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+.qka-admin .ev-cell strong { display: block; }
+.qka-admin .sub { display: block; font-size: 12px; color: var(--muted-2); }
+.qka-admin .code { font-family: var(--mono); font-weight: 700; color: var(--navy); }
+.qka-admin .kind { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--teal); text-transform: uppercase; }
+.qka-admin .row-actions { display: inline-flex; gap: 6px; }
+
+/* ---------- Phân trang ---------- */
+.qka-admin .pager { display: flex; justify-content: space-between; align-items: center; }
+.qka-admin .pager-info { font-size: 12px; color: var(--muted); }
+.qka-admin .pager-list { display: flex; gap: 6px; }
+.qka-admin .pager-list a {
+  min-width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+}
+.qka-admin .pager-list a[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* =========================================================
+   FORM THÊM / SỬA
+   ========================================================= */
+.qka-admin .form-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+.qka-admin .form-col { display: flex; flex-direction: column; gap: 20px; }
+.qka-admin .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.qka-admin .form-grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px 16px; }
+.qka-admin .span-all { grid-column: 1 / -1; }
+.qka-admin .field { display: flex; flex-direction: column; gap: 6px; }
+.qka-admin .field-label { font-size: 12px; font-weight: 700; color: var(--ink); }
+.qka-admin .req { color: var(--danger); }
+.qka-admin .field-hint { font-size: 12px; color: var(--muted); }
+.qka-admin .input, .qka-admin .select, .qka-admin .textarea {
+  width: 100%; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 14px; color: var(--ink); background: #fff;
+}
+.qka-admin .textarea { height: auto; padding: 10px 12px; resize: vertical; }
+.qka-admin .input--mono { font-family: var(--mono); font-size: 13px; }
+.qka-admin .input::placeholder, .qka-admin .textarea::placeholder { color: #94A3B8; }
+.qka-admin .input:focus, .qka-admin .select:focus, .qka-admin .textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+
+/* ---------- Bảng loại vé (Concert) ---------- */
+.qka-admin .tier-row { display: grid; grid-template-columns: 1fr 1.4fr 1fr 0.8fr 32px; gap: 8px; align-items: center; }
+.qka-admin .tier-head span { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted-2); text-transform: uppercase; }
+.qka-admin .tier-add { align-self: flex-start; }
+
+/* ---------- Poster: ô tải ảnh lên ---------- */
+.qka-admin .upload {
+  border: 1.5px dashed #9CC3E4; border-radius: 12px; background: #F5F9FD; padding: 18px 10px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+}
+.qka-admin .upload:hover { border-color: var(--blue); }
+.qka-admin .upload-icon {
+  width: 34px; height: 34px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--blue);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
+}
+.qka-admin .upload strong { font-size: 13px; color: var(--navy); }
+.qka-admin .upload span { font-size: 11px; color: var(--muted); }
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); opacity: 0.85;
+}
+
+/* ---------- Nút cuối form ---------- */
+.qka-admin .form-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* =========================================================
+   HỘP XÁC NHẬN XÓA (mở bằng #xac-nhan-xoa, không cần JS)
+   ========================================================= */
+.qka-admin .modal { display: none; position: fixed; inset: 0; z-index: 50; align-items: center; justify-content: center; padding: 24px; }
+.qka-admin .modal:target { display: flex; }
+.qka-admin .modal-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); }
+.qka-admin .modal-box {
+  position: relative; width: 440px; max-width: 100%; background: #fff; border-radius: 16px; padding: 24px;
+  display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+}
+.qka-admin .modal-icon { width: 44px; height: 44px; border-radius: 12px; background: #FEF2F2; color: var(--danger); display: flex; align-items: center; justify-content: center; }
+.qka-admin .modal-title { font-size: 18px; font-weight: 800; color: var(--navy); }
+.qka-admin .modal-text { font-size: 13px; color: var(--muted); }
+.qka-admin .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ---------- Màn hình hẹp ---------- */
+@media (max-width: 1100px) {
+  .qka-admin .form-layout { grid-template-columns: 1fr; }
+  .qka-admin .admin-main { padding: 20px; }
+}
+@media (max-width: 760px) {
+  .qka-admin .admin { flex-direction: column; }
+  .qka-admin .sidebar { width: 100%; height: auto; position: static; }
+  .qka-admin .stats, .qka-admin .form-grid, .qka-admin .form-grid-3 { grid-template-columns: 1fr; }
+  .qka-admin .toolbar { flex-direction: column; align-items: stretch; }
+  .qka-admin .toolbar .select { width: 100%; }
+  .qka-admin .table { min-width: 760px; }
+}

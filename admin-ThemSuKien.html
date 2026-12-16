@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin – Thêm Sự kiện — QKA</title>
+    <link rel="icon" type="image/png" href="images/qka-logo-navy.png" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="qka-admin">
+    <div class="admin">
+      <!-- ===== Menu trái (giống nhau ở mọi trang admin, chỉ đổi aria-current) ===== -->
+      <aside class="sidebar">
+        <a href="admin-Concert.html" class="sidebar-brand">
+          <img src="images/qka-logo-navy.png" alt="QKA" />
+          <span class="sidebar-tag">TRANG QUẢN TRỊ</span>
+        </a>
+        <div class="sidebar-menu">
+          <p class="sidebar__label">ĐIỀU HƯỚNG</p>
+          <nav class="sidebar__nav" aria-label="Menu quản trị">
+              <a href="admin-Concert.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18"/><circle cx="9" cy="18" r="4"/></svg>Concert<span class="sidebar__count">3</span></a>
+              <a href="admin-Su-Kien.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>Sự kiện<span class="sidebar__count">4</span></a>
+              <a href="admin-Don-Ve.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Đơn vé<span class="sidebar__count">7</span></a>
+          </nav>
+        </div>
+        <div class="sidebar-bottom">
+          <a href="index.html" class="sidebar-home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Về trang chủ QKA</a>
+          <div class="sidebar-user">
+            <div class="sidebar-user-info">
+              <span class="avatar" aria-hidden="true">AD</span>
+              <div><strong>Quản trị viên QKA</strong><span>admin@email.com</span></div>
+            </div>
+            <a href="Login.html" class="sidebar-logout"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></svg>Đăng xuất</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ===== Nội dung ===== -->
+      <main class="admin-main">
+        <div class="admin-head">
+          <div>
+            <nav class="crumbs" aria-label="Đường dẫn"><a href="admin-Su-Kien.html">Sự kiện</a> <span aria-hidden="true">/</span> <span aria-current="page">Thêm mới</span></nav>
+            <h1 class="admin-title">Thêm Sự kiện</h1>
+            <p class="admin-sub">Nhập thông tin, khung giờ, giá vé và poster.</p>
+          </div>
+        </div>
+        <form class="form-layout" action="admin-Su-Kien.html" method="post">
+          <div class="form-col">
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Thông tin chung</h2>
+              <p class="card-sub">Thông tin hiển thị trên trang chi tiết sự kiện.</p>
+            </div>
+            <div class="form-grid">
+              <div class="field span-all">
+                <label for="s-name" class="field-label">Tên Sự kiện <span class="req">*</span></label>
+                <input id="s-name" class="input" type="text" placeholder="VD: Workshop làm nến thơm" required />
+              </div>
+              <div class="field">
+                <label for="s-cat" class="field-label">Danh mục <span class="req">*</span></label>
+                <select id="s-cat" class="select"><option>Fan meeting</option><option>Workshop</option><option>Triển lãm</option><option>Giải trí</option></select>
+              </div>
+              <div class="field">
+                <label for="s-org" class="field-label">Đơn vị tổ chức <span class="req">*</span></label>
+                <input id="s-org" class="input" type="text" placeholder="Tên đơn vị tổ chức" required />
+              </div>
+              <div class="field span-all">
+                <label for="s-desc" class="field-label">Mô tả ngắn <span class="req">*</span></label>
+                <textarea id="s-desc" class="textarea" rows="3" placeholder="Giới thiệu ngắn về chương trình…" required></textarea>
+              </div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Khung giờ &amp; địa điểm</h2>
+              <p class="card-sub">Mỗi chương trình chỉ có một khung giờ cố định.</p>
+            </div>
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="s-date" class="field-label">Ngày diễn <span class="req">*</span></label>
+                <input id="s-date" class="input" type="date" required />
+              </div>
+              <div class="field">
+                <label for="s-start" class="field-label">Bắt đầu <span class="req">*</span></label>
+                <input id="s-start" class="input" type="time" required />
+              </div>
+              <div class="field">
+                <label for="s-end" class="field-label">Kết thúc <span class="req">*</span></label>
+                <input id="s-end" class="input" type="time" required />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="s-venue" class="field-label">Địa điểm <span class="req">*</span></label>
+                <input id="s-venue" class="input" type="text" placeholder="Tên địa điểm" required />
+              </div>
+              <div class="field">
+                <label for="s-city" class="field-label">Thành phố <span class="req">*</span></label>
+                <input id="s-city" class="input" type="text" placeholder="TP. Hồ Chí Minh" required />
+              </div>
+              <div class="field span-all">
+                <label for="s-address" class="field-label">Địa chỉ chi tiết <span class="req">*</span></label>
+                <input id="s-address" class="input" type="text" placeholder="Số nhà, đường, phường, quận…" required />
+              </div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Vé đồng hạng</h2>
+              <p class="card-sub">Sự kiện chỉ có một loại vé.</p>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="s-price" class="field-label">Giá vé (₫) <span class="req">*</span></label>
+                <input id="s-price" class="input input--mono" type="number" placeholder="VD: 120000" required />
+              </div>
+              <div class="field">
+                <label for="s-qty" class="field-label">Số lượng vé <span class="req">*</span></label>
+                <input id="s-qty" class="input input--mono" type="number" placeholder="VD: 400" required />
+              </div>
+            </div>
+            <p class="field-hint">Sự kiện miễn phí thì nhập giá 0.</p>
+          </section>
+          </div>
+          <div class="form-col">
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Poster chương trình</h2>
+              <p class="card-sub">Tỉ lệ khuyến nghị 4:5 · PNG, JPG tối đa 5 MB</p>
+            </div>
+            <label for="s-poster-file" class="upload">
+              <span class="upload-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+              <strong>Kéo thả poster vào đây</strong>
+              <span>hoặc bấm để tải ảnh lên</span>
+              <input id="s-poster-file" type="file" accept="image/*" class="sr-only" />
+            </label>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Hiển thị &amp; mở bán</h2>
+            </div>
+            <div class="field">
+              <label for="s-visible" class="field-label">Trạng thái hiển thị</label>
+              <select id="s-visible" class="select"><option>Hiển thị công khai</option><option>Ẩn</option></select>
+            </div>
+              <div class="field">
+                <label for="s-open" class="field-label">Bắt đầu mở bán</label>
+                <input id="s-open" class="input" type="datetime-local" />
+              </div>
+          </section>
+          </div>
+        </form>
+        <div class="form-actions">
+          <a href="admin-Su-Kien.html" class="btn">Hủy</a>
+          <a href="admin-Su-Kien.html" class="btn btn--primary">Tạo Sự kiện</a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
