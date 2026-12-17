@@ -1,0 +1,51 @@
+/* =========================================================
+   account.css – VÉ CỦA TÔI, YÊU THÍCH, TÀI KHOẢN
+   ========================================================= */
+
+/* ---------- Tab dạng viên thuốc ---------- */
+.tab-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab-pill { padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--muted); background: #fff; border: 1px solid var(--line); }
+.tab-pill:hover { color: var(--ink); border-color: var(--border); }
+.tab-pill.is-active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ---------- Vé của tôi ---------- */
+.my-tickets { display: flex; flex-direction: column; gap: 16px; }
+.my-ticket { display: flex; gap: 20px; align-items: center; padding: 18px; border-radius: 20px; background: #fff; border: 1px solid var(--line); flex-wrap: wrap; }
+.my-ticket__poster { width: 96px; height: 120px; border-radius: 14px; object-fit: cover; }
+.my-ticket__info { flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; }
+.my-ticket__top { display: flex; gap: 8px; align-items: center; }
+.my-ticket__cat { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--navy); text-transform: uppercase; }
+.my-ticket__title { font-size: 18px; font-weight: 800; color: var(--ink); }
+.my-ticket__meta { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.my-ticket__meta .icon { width: 14px; height: 14px; color: #94A3B8; }
+.my-ticket__order { display: flex; flex-direction: column; gap: 2px; min-width: 150px; }
+.my-ticket__order dt { font-size: 12px; color: var(--muted-2); }
+.my-ticket__order dd { margin: 0 0 6px; font-weight: 700; color: var(--ink); }
+.my-ticket__order .code { font-family: var(--mono); }
+.my-ticket__actions { display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- Yêu thích ---------- */
+.fav-title { display: flex; gap: 10px; align-items: center; }
+.fav-title .icon { width: 26px; height: 26px; color: #E11D48; fill: #E11D48; }
+.empty-state { border: 2px dashed var(--border); border-radius: 20px; padding: 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.empty-state strong { color: var(--ink); }
+
+/* ---------- Tài khoản ---------- */
+.account-layout { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+.account-side { flex: 1 1 240px; max-width: 280px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.account-side__user { display: flex; gap: 12px; align-items: center; padding: 6px 6px 14px; border-bottom: 1px solid var(--line-soft); }
+.account-side__user strong { display: block; color: var(--ink); }
+.account-side__user span { font-size: 13px; color: var(--muted-2); }
+.account-nav { display: flex; flex-direction: column; gap: 4px; }
+.account-nav a { display: flex; gap: 10px; align-items: center; padding: 11px 14px; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 700; color: var(--muted); }
+.account-nav a:hover { background: var(--line-soft); color: var(--ink); }
+.account-nav a[aria-current="page"] { background: var(--soft); color: var(--navy); }
+.account-main { flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+
+@media (max-width: 640px) {
+  .my-ticket__poster { width: 72px; height: 90px; }
+  .account-side { max-width: none; }
+}
+
+/* Ẩn các thẻ không thuộc mục đang chọn. */
+[hidden] { display: none !important; }

@@ -295,10 +295,10 @@ body:has(#view-favorites:checked) .view-favorites,
   animation: viewFade 0.35s var(--ease);
 }
 
-body:has(#view-home:checked) label[for="view-home"].nav-pill,
-body:has(#view-favorites:checked) label[for="view-favorites"].nav-pill,
-#view-home:checked ~ .site-header label[for="view-home"].nav-pill,
-#view-favorites:checked ~ .site-header label[for="view-favorites"].nav-pill {
+body:not(:has(#section-concerts:target, #section-events:target)) .header-nav a[href="#"],
+body:has(#section-concerts:target) .header-nav a[href="#section-concerts"],
+body:has(#section-events:target) .header-nav a[href="#section-events"] {
+
   border-color: var(--brand);
   background: var(--brand-soft);
   color: var(--brand);
@@ -841,6 +841,7 @@ body:has(#f-entertainment:checked) .ticket-card:not([data-cat="entertainment"]),
    Ticket-Stub Card (Concert & Sự kiện & Yêu thích)
    ===================================================== */
 .ticket-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--bg-surface);
@@ -1086,6 +1087,18 @@ body:has(#f-entertainment:checked) .ticket-card:not([data-cat="entertainment"]),
   font-size: 15px;
   font-weight: 700;
   color: var(--text-heading);
+}
+
+.ticket-card .detail-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.ticket-card .btn-navy {
+  position: relative;
+  z-index: 2;
 }
 
 .btn-navy {

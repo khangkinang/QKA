@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết Concert — QKA</title>
+    <link rel="icon" type="image/png" href="images/qka-logo-navy.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/event.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="logo" aria-label="QKA Trang chủ"><img src="images/qka-logo-navy.png" alt="Logo QKA" /></a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="index.html" class="pill">Trang chủ</a>
+          <a href="index.html#section-concerts" class="pill is-active" aria-current="page">Concert</a>
+          <a href="index.html#section-events" class="pill">Sự kiện</a>
+        </nav>
+        <div class="header-actions">
+          <div class="account-menu">
+            <button type="button" class="account-btn" aria-haspopup="true" aria-label="Tài khoản: Đăng nhập hoặc Đăng ký"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+            <div class="account-menu__list">
+              <a href="Login.html#dang-nhap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Đăng nhập</a>
+              <a href="Login.html#dang-ky"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Đăng ký</a>
+            </div>
+          </div>
+          <a href="Login.html#dang-nhap" class="btn btn--dark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Mua vé</a>
+          <!-- Menu điện thoại: thẻ <details> tự mở/đóng, không cần JS -->
+          <details class="mobile-menu">
+            <summary aria-label="Mở menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></summary>
+            <nav class="mobile-menu__panel" aria-label="Menu điện thoại">
+              <a href="index.html">Trang chủ</a>
+              <a href="index.html#section-concerts">Concert</a>
+              <a href="index.html#section-events">Sự kiện</a>
+              <hr />
+              <a href="Login.html#dang-nhap">Đăng nhập</a>
+              <a href="Login.html#dang-ky">Đăng ký</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <template id="account-header"><header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="logo" aria-label="QKA Trang chủ"><img src="images/qka-logo-navy.png" alt="Logo QKA" /></a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="index.html" class="pill">Trang chủ</a>
+          <a href="index.html#section-concerts" class="pill is-active" aria-current="page">Concert</a>
+          <a href="index.html#section-events" class="pill">Sự kiện</a>
+          <a href="yeu-thich.html" class="pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>Yêu thích<span class="pill__count" data-saved-count></span></a>
+          <a href="ve-cua-toi.html" class="pill">Vé của tôi<span class="pill__count" data-ticket-count></span></a>
+        </nav>
+        <div class="header-actions">
+          <div class="account-menu">
+            <button type="button" class="user-chip" aria-haspopup="true"><span class="avatar avatar--sm avatar--navy" aria-hidden="true">KH</span>Khách hàng<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="account-menu__list">
+              <a href="yeu-thich.html">Yêu thích</a>
+              <a href="ve-cua-toi.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Vé của tôi</a>
+              <a href="index.html" data-logout><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></svg>Đăng xuất</a>
+            </div>
+          </div>
+          <a href="index.html#catalog" class="btn btn--dark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Mua vé</a>
+          <!-- Menu điện thoại: thẻ <details> tự mở/đóng, không cần JS -->
+          <details class="mobile-menu">
+            <summary aria-label="Mở menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></summary>
+            <nav class="mobile-menu__panel" aria-label="Menu điện thoại">
+              <a href="index.html">Trang chủ</a>
+              <a href="index.html#section-concerts">Concert</a>
+              <a href="index.html#section-events">Sự kiện</a>
+              <a href="yeu-thich.html">Yêu thích</a>
+              <a href="ve-cua-toi.html">Vé của tôi</a>
+              <hr />
+              
+              <a href="index.html" data-logout>Đăng xuất</a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header></template>
+    <main class="main">
+      <article class="program" id="hien-dien">
+      <section class="container detail-top">
+        <nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a> <span aria-hidden="true">/</span> <a href="index.html#section-concerts">Concert</a> <span aria-hidden="true">/</span> <span aria-current="page">UPRIZE Concert: Hiện Diện</span></nav>
+        <div class="detail-hero">
+          <img class="detail-poster" src="images/posters/hien-dien.png" alt="Poster UPRIZE Concert: Hiện Diện" />
+          <div class="detail-info">
+            <div class="detail-info__tags"><span class="badge badge--navy">Concert</span></div>
+            <h1 class="detail-info__title">UPRIZE Concert: Hiện Diện</h1>
+            <div class="meta-grid">
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><dl><dt>THỜI GIAN</dt><dd>19:00 • 10.12.2026</dd></dl></div>
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><dl><dt>ĐỊA ĐIỂM</dt><dd>Cung Điền kinh Mỹ Đình</dd></dl></div>
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><dl><dt>LOẠI VÉ</dt><dd>4 loại vé</dd></dl></div>
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><dl><dt>BAN TỔ CHỨC</dt><dd>Đang cập nhật</dd></dl></div>
+            </div>
+            <div class="buy-box">
+              <div class="buy-box__price"><span class="buy-box__label">Giá từ</span><span class="price">1.200.000 ₫</span></div>
+              <a href="#" class="icon-btn icon-btn--lg" aria-label="Chia sẻ"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></a>
+              <a href="Login.html#dang-nhap" class="btn btn--primary btn--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Mua vé</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container detail-layout">
+        <div class="detail-main">
+          <section class="card">
+            <h2 class="card__title">Giới thiệu</h2>
+            <div class="prose">
+              <p>UPRIZE Concert: Hiện Diện diễn ra tại Cung Điền kinh Mỹ Đình vào 19:00 ngày 10.12.2026.</p>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Sơ đồ khu vực</h2>
+            <div class="zone-map" role="img" aria-label="Sơ đồ khu vực: sân khấu ở trên, SVIP sát sân khấu, VIP phía sau, CAT 1 và CAT 2 ở khán đài hai bên">
+              <div class="zone zone--cat1">CAT 1</div>
+              <div class="zone zone--stage">SÂN KHẤU</div>
+              <div class="zone zone--cat2">CAT 2</div>
+              <div class="zone zone--svip">SVIP</div>
+              <div class="zone zone--vip">VIP</div>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Địa điểm</h2>
+            <p class="venue-line"><strong>Cung Điền kinh Mỹ Đình</strong></p>
+            <!-- Thay khối này bằng <iframe> Google Maps khi có link -->
+            <div class="map-box">[Bản đồ Google Maps nhúng tại đây]</div>
+          </section>
+        </div>
+        <aside class="detail-side">
+          <section class="card">
+            <h2 class="card__title">Loại vé</h2>
+            <div class="tier-list">
+              <div class="tier-row"><span class="tier-row__dot dot-svip" aria-hidden="true"></span><div class="tier-row__name"><strong>SVIP</strong><span>Khu A – sát sân khấu</span></div><span class="badge badge--orange">Sắp hết</span><span class="price">3.500.000 ₫</span></div>
+              <div class="tier-row"><span class="tier-row__dot dot-vip" aria-hidden="true"></span><div class="tier-row__name"><strong>VIP</strong><span>Khu B</span></div><span class="badge badge--green">Còn vé</span><span class="price">2.500.000 ₫</span></div>
+              <div class="tier-row"><span class="tier-row__dot dot-cat1" aria-hidden="true"></span><div class="tier-row__name"><strong>CAT 1</strong><span>Khán đài A</span></div><span class="badge badge--green">Còn vé</span><span class="price">1.800.000 ₫</span></div>
+              <div class="tier-row"><span class="tier-row__dot dot-cat2" aria-hidden="true"></span><div class="tier-row__name"><strong>CAT 2</strong><span>Khán đài B</span></div><span class="badge badge--green">Còn vé</span><span class="price">1.200.000 ₫</span></div>
+            </div>
+            <a href="Login.html#dang-nhap" class="btn btn--primary btn--lg btn--block"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Chọn vé</a>
+            <p class="side-note">Giá vé là dữ liệu mẫu</p>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Lưu ý</h2>
+            <ul class="notes">
+              <li>Mở cửa trước giờ diễn 60 phút</li>
+              <li>Có thể hủy cả đơn trong mục Vé của tôi khi đơn sắp diễn ra hoặc chờ thanh toán.</li>
+              <li>Trẻ em dưới 12 tuổi cần có người lớn đi kèm</li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+      <section class="container related">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-head__title"><span class="sec-head__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18"/><circle cx="9" cy="18" r="4"/></svg></span>Concert khác</h2>
+            <p class="sec-head__sub">Có thể bạn cũng thích</p>
+          </div>
+          <span class="count-pill">2 concert</span>
+        </div>
+        <div class="ev-grid">
+          <article class="ev-card">
+            <div class="ev-card__media">
+              <a href="chi-tiet-concert.html#kosmik"><img src="images/posters/kosmik.png" alt="KOSMIK: SpaceSpeakers Live Concert Homecoming" loading="lazy" /></a>
+              <div class="ev-card__date"><strong>12</strong><span>THG 12</span></div>
+              <span class="ev-card__kind">Concert</span>
+            </div>
+            <div class="ev-card__body">
+              <div class="ev-card__top"><span class="ev-card__cat">Concert</span><span class="ev-card__types">3 loại vé</span></div>
+              <h3 class="ev-card__title"><a href="chi-tiet-concert.html#kosmik">KOSMIK: SpaceSpeakers Live Concert Homecoming</a></h3>
+              <p class="ev-card__meta">18:00 • 12.12.2026</p>
+              <p class="ev-card__meta">VEC Triển lãm Việt Nam</p>
+            </div>
+            <div class="ev-card__foot">
+              <div><span class="ev-card__price-label">Giá từ</span><span class="price">1.200.000 ₫</span></div>
+              <a href="Login.html#dang-nhap" class="btn btn--primary btn--sm">Mua vé</a>
+            </div>
+          </article>
+          <article class="ev-card">
+            <div class="ev-card__media">
+              <a href="chi-tiet-concert.html#dong-chay-thanh-am"><img src="images/posters/dong-chay-thanh-am.png" alt="Liveshow 35 năm Dòng Chảy Thanh Âm" loading="lazy" /></a>
+              <div class="ev-card__date"><strong>10</strong><span>THG 1</span></div>
+              <span class="ev-card__kind">Concert</span>
+            </div>
+            <div class="ev-card__body">
+              <div class="ev-card__top"><span class="ev-card__cat">Liveshow</span><span class="ev-card__types">3 loại vé</span></div>
+              <h3 class="ev-card__title"><a href="chi-tiet-concert.html#dong-chay-thanh-am">Liveshow 35 năm Dòng Chảy Thanh Âm</a></h3>
+              <p class="ev-card__meta">19:30 • 10.01.2026</p>
+              <p class="ev-card__meta">Nhà hát Hòa Bình, TP.HCM</p>
+            </div>
+            <div class="ev-card__foot">
+              <div><span class="ev-card__price-label">Giá từ</span><span class="price">700.000 ₫</span></div>
+              <a href="Login.html#dang-nhap" class="btn btn--primary btn--sm">Mua vé</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      </article>
+      <article class="program" id="kosmik">
+      <section class="container detail-top">
+        <nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a> <span aria-hidden="true">/</span> <a href="index.html#section-concerts">Concert</a> <span aria-hidden="true">/</span> <span aria-current="page">KOSMIK: SpaceSpeakers Live Concert Homecoming</span></nav>
+        <div class="detail-hero">
+          <img class="detail-poster" src="images/posters/kosmik.png" alt="Poster KOSMIK: SpaceSpeakers Live Concert Homecoming" />
+          <div class="detail-info">
+            <div class="detail-info__tags"><span class="badge badge--navy">Concert</span></div>
+            <h1 class="detail-info__title">KOSMIK: SpaceSpeakers Live Concert Homecoming</h1>
+            <div class="meta-grid">
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><dl><dt>THỜI GIAN</dt><dd>18:00 • 12.12.2026</dd></dl></div>
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><dl><dt>ĐỊA ĐIỂM</dt><dd>VEC Triển lãm Việt Nam</dd></dl></div>
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><dl><dt>LOẠI VÉ</dt><dd>3 loại vé</dd></dl></div>
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><dl><dt>BAN TỔ CHỨC</dt><dd>Đang cập nhật</dd></dl></div>
+            </div>
+            <div class="buy-box">
+              <div class="buy-box__price"><span class="buy-box__label">Giá từ</span><span class="price">1.200.000 ₫</span></div>
+              <a href="#" class="icon-btn icon-btn--lg" aria-label="Chia sẻ"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></a>
+              <a href="Login.html#dang-nhap" class="btn btn--primary btn--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Mua vé</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container detail-layout">
+        <div class="detail-main">
+          <section class="card">
+            <h2 class="card__title">Giới thiệu</h2>
+            <div class="prose">
+              <p>KOSMIK: SpaceSpeakers Live Concert Homecoming diễn ra tại VEC Triển lãm Việt Nam vào 18:00 ngày 12.12.2026.</p>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Sơ đồ khu vực</h2>
+            <div class="map-box">Sơ đồ đang cập nhật</div>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Địa điểm</h2>
+            <p class="venue-line"><strong>VEC Triển lãm Việt Nam</strong></p>
+            <!-- Thay khối này bằng <iframe> Google Maps khi có link -->
+            <div class="map-box">[Bản đồ Google Maps nhúng tại đây]</div>
+          </section>
+        </div>
+        <aside class="detail-side">
+          <section class="card">
+            <h2 class="card__title">Loại vé</h2>
+            <div class="tier-list">
+<div class="tier-row"><span class="tier-row__dot dot-svip" aria-hidden="true"></span><div class="tier-row__name"><strong>SVIP</strong></div><span class="badge badge--green"></span><span class="price"></span></div>
+<div class="tier-row"><span class="tier-row__dot dot-vip" aria-hidden="true"></span><div class="tier-row__name"><strong>VIP</strong></div><span class="badge badge--green"></span><span class="price"></span></div>
+<div class="tier-row"><span class="tier-row__dot dot-cat1" aria-hidden="true"></span><div class="tier-row__name"><strong>CAT 1</strong></div><span class="badge badge--green"></span><span class="price"></span></div>
+</div>
+<a href="Login.html#dang-nhap" class="btn btn--primary btn--lg btn--block"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Chọn vé</a>
+            <p class="side-note">Giá vé là dữ liệu mẫu</p>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Lưu ý</h2>
+            <ul class="notes">
+              <li>Mở cửa trước giờ diễn 60 phút</li>
+              <li>Có thể hủy cả đơn trong mục Vé của tôi khi đơn sắp diễn ra hoặc chờ thanh toán.</li>
+              <li>Trẻ em dưới 12 tuổi cần có người lớn đi kèm</li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+      <section class="container related">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-head__title"><span class="sec-head__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18"/><circle cx="9" cy="18" r="4"/></svg></span>Concert khác</h2>
+            <p class="sec-head__sub">Có thể bạn cũng thích</p>
+          </div>
+          <span class="count-pill">2 concert</span>
+        </div>
+        <div class="ev-grid">
+          <article class="ev-card">
+            <div class="ev-card__media">
+              <a href="chi-tiet-concert.html#hien-dien"><img src="images/posters/hien-dien.png" alt="UPRIZE Concert: Hiện Diện" loading="lazy" /></a>
+              <div class="ev-card__date"><strong>10</strong><span>THG 12</span></div>
+              <span class="ev-card__kind">Concert</span>
+            </div>
+            <div class="ev-card__body">
+              <div class="ev-card__top"><span class="ev-card__cat">Concert</span><span class="ev-card__types">4 loại vé</span></div>
+              <h3 class="ev-card__title"><a href="chi-tiet-concert.html#hien-dien">UPRIZE Concert: Hiện Diện</a></h3>
+              <p class="ev-card__meta">19:00 • 10.12.2026</p>
+              <p class="ev-card__meta">Cung Điền kinh Mỹ Đình</p>
+            </div>
+            <div class="ev-card__foot">
+              <div><span class="ev-card__price-label">Giá từ</span><span class="price">1.200.000 ₫</span></div>
+              <a href="Login.html#dang-nhap" class="btn btn--primary btn--sm">Mua vé</a>
+            </div>
+          </article>
+          <article class="ev-card">
+            <div class="ev-card__media">
+              <a href="chi-tiet-concert.html#dong-chay-thanh-am"><img src="images/posters/dong-chay-thanh-am.png" alt="Liveshow 35 năm Dòng Chảy Thanh Âm" loading="lazy" /></a>
+              <div class="ev-card__date"><strong>10</strong><span>THG 1</span></div>
+              <span class="ev-card__kind">Concert</span>
+            </div>
+            <div class="ev-card__body">
+              <div class="ev-card__top"><span class="ev-card__cat">Liveshow</span><span class="ev-card__types">3 loại vé</span></div>
+              <h3 class="ev-card__title"><a href="chi-tiet-concert.html#dong-chay-thanh-am">Liveshow 35 năm Dòng Chảy Thanh Âm</a></h3>
+              <p class="ev-card__meta">19:30 • 10.01.2026</p>
+              <p class="ev-card__meta">Nhà hát Hòa Bình, TP.HCM</p>
+            </div>
+            <div class="ev-card__foot">
+              <div><span class="ev-card__price-label">Giá từ</span><span class="price">700.000 ₫</span></div>
+              <a href="Login.html#dang-nhap" class="btn btn--primary btn--sm">Mua vé</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      </article>
+      <article class="program" id="dong-chay-thanh-am">
+      <section class="container detail-top">
+        <nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a> <span aria-hidden="true">/</span> <a href="index.html#section-concerts">Concert</a> <span aria-hidden="true">/</span> <span aria-current="page">Liveshow 35 năm Dòng Chảy Thanh Âm</span></nav>
+        <div class="detail-hero">
+          <img class="detail-poster" src="images/posters/dong-chay-thanh-am.png" alt="Poster Liveshow 35 năm Dòng Chảy Thanh Âm" />
+          <div class="detail-info">
+            <div class="detail-info__tags"><span class="badge badge--navy">Liveshow</span></div>
+            <h1 class="detail-info__title">Liveshow 35 năm Dòng Chảy Thanh Âm</h1>
+            <div class="meta-grid">
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><dl><dt>THỜI GIAN</dt><dd>19:30 • 10.01.2026</dd></dl></div>
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><dl><dt>ĐỊA ĐIỂM</dt><dd>Nhà hát Hòa Bình, TP.HCM</dd></dl></div>
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></span><dl><dt>LOẠI VÉ</dt><dd>3 loại vé</dd></dl></div>
+              <div class="meta-item"><span class="meta-item__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><dl><dt>BAN TỔ CHỨC</dt><dd>Đang cập nhật</dd></dl></div>
+            </div>
+            <div class="buy-box">
+              <div class="buy-box__price"><span class="buy-box__label">Giá từ</span><span class="price">700.000 ₫</span></div>
+              <a href="#" class="icon-btn icon-btn--lg" aria-label="Chia sẻ"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></a>
+              <a href="Login.html#dang-nhap" class="btn btn--primary btn--lg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Mua vé</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container detail-layout">
+        <div class="detail-main">
+          <section class="card">
+            <h2 class="card__title">Giới thiệu</h2>
+            <div class="prose">
+              <p>Liveshow 35 năm Dòng Chảy Thanh Âm diễn ra tại Nhà hát Hòa Bình, TP.HCM vào 19:30 ngày 10.01.2026.</p>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Sơ đồ khu vực</h2>
+            <div class="map-box">Sơ đồ đang cập nhật</div>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Địa điểm</h2>
+            <p class="venue-line"><strong>Nhà hát Hòa Bình, TP.HCM</strong></p>
+            <!-- Thay khối này bằng <iframe> Google Maps khi có link -->
+            <div class="map-box">[Bản đồ Google Maps nhúng tại đây]</div>
+          </section>
+        </div>
+        <aside class="detail-side">
+          <section class="card">
+            <h2 class="card__title">Loại vé</h2>
+            <div class="tier-list">
+<div class="tier-row"><span class="tier-row__dot dot-svip" aria-hidden="true"></span><div class="tier-row__name"><strong>VIP</strong></div><span class="badge badge--green"></span><span class="price"></span></div>
+<div class="tier-row"><span class="tier-row__dot dot-vip" aria-hidden="true"></span><div class="tier-row__name"><strong>Hạng A</strong></div><span class="badge badge--green"></span><span class="price"></span></div>
+<div class="tier-row"><span class="tier-row__dot dot-cat1" aria-hidden="true"></span><div class="tier-row__name"><strong>Hạng B</strong></div><span class="badge badge--green"></span><span class="price"></span></div>
+</div>
+<a href="Login.html#dang-nhap" class="btn btn--primary btn--lg btn--block"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>Chọn vé</a>
+            <p class="side-note">Giá vé là dữ liệu mẫu</p>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Lưu ý</h2>
+            <ul class="notes">
+              <li>Mở cửa trước giờ diễn 60 phút</li>
+              <li>Có thể hủy cả đơn trong mục Vé của tôi khi đơn sắp diễn ra hoặc chờ thanh toán.</li>
+              <li>Trẻ em dưới 12 tuổi cần có người lớn đi kèm</li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+      <section class="container related">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-head__title"><span class="sec-head__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18"/><circle cx="9" cy="18" r="4"/></svg></span>Concert khác</h2>
+            <p class="sec-head__sub">Có thể bạn cũng thích</p>
+          </div>
+          <span class="count-pill">2 concert</span>
+        </div>
+        <div class="ev-grid">
+          <article class="ev-card">
+            <div class="ev-card__media">
+              <a href="chi-tiet-concert.html#hien-dien"><img src="images/posters/hien-dien.png" alt="UPRIZE Concert: Hiện Diện" loading="lazy" /></a>
+              <div class="ev-card__date"><strong>10</strong><span>THG 12</span></div>
+              <span class="ev-card__kind">Concert</span>
+            </div>
+            <div class="ev-card__body">
+              <div class="ev-card__top"><span class="ev-card__cat">Concert</span><span class="ev-card__types">4 loại vé</span></div>
+              <h3 class="ev-card__title"><a href="chi-tiet-concert.html#hien-dien">UPRIZE Concert: Hiện Diện</a></h3>
+              <p class="ev-card__meta">19:00 • 10.12.2026</p>
+              <p class="ev-card__meta">Cung Điền kinh Mỹ Đình</p>
+            </div>
+            <div class="ev-card__foot">
+              <div><span class="ev-card__price-label">Giá từ</span><span class="price">1.200.000 ₫</span></div>
+              <a href="Login.html#dang-nhap" class="btn btn--primary btn--sm">Mua vé</a>
+            </div>
+          </article>
+          <article class="ev-card">
+            <div class="ev-card__media">
+              <a href="chi-tiet-concert.html#kosmik"><img src="images/posters/kosmik.png" alt="KOSMIK: SpaceSpeakers Live Concert Homecoming" loading="lazy" /></a>
+              <div class="ev-card__date"><strong>12</strong><span>THG 12</span></div>
+              <span class="ev-card__kind">Concert</span>
+            </div>
+            <div class="ev-card__body">
+              <div class="ev-card__top"><span class="ev-card__cat">Concert</span><span class="ev-card__types">3 loại vé</span></div>
+              <h3 class="ev-card__title"><a href="chi-tiet-concert.html#kosmik">KOSMIK: SpaceSpeakers Live Concert Homecoming</a></h3>
+              <p class="ev-card__meta">18:00 • 12.12.2026</p>
+              <p class="ev-card__meta">VEC Triển lãm Việt Nam</p>
+            </div>
+            <div class="ev-card__foot">
+              <div><span class="ev-card__price-label">Giá từ</span><span class="price">1.200.000 ₫</span></div>
+              <a href="Login.html#dang-nhap" class="btn btn--primary btn--sm">Mua vé</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer__grid">
+        <div class="footer__col">
+          <div>
+            <h3 class="footer__title">Hotline</h3>
+            <p class="footer__line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Thứ 2 - Chủ Nhật (8:00 - 23:00)</p>
+            <a href="tel:0941577034" class="footer__hotline">094 1577 034</a>
+          </div>
+          <div>
+            <h3 class="footer__title">Email</h3>
+            <a href="mailto:qka@gmail.com" class="footer__line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>qka@gmail.com</a>
+          </div>
+          <div>
+            <h3 class="footer__title">Văn phòng chính</h3>
+            <p class="footer__line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>141 Điện Biên Phủ, Bình Thạnh, TPHCM</p>
+          </div>
+        </div>
+        <div class="footer__col">
+          <div>
+            <h3 class="footer__title">Dành cho Khách hàng</h3>
+            <ul class="footer__links">
+              <li><a href="dieu-khoan.html#khach-hang">Điều khoản sử dụng cho khách hàng</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer__title">Dành cho Ban Tổ chức</h3>
+            <ul class="footer__links">
+              <li><a href="dieu-khoan.html#ban-to-chuc">Điều khoản sử dụng cho ban tổ chức</a></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer__title">Về công ty chúng tôi</h3>
+          <ul class="footer__links">
+              <li><a href="#">Quy chế hoạt động</a></li>
+              <li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật thông tin</a></li>
+              <li><a href="#">Cơ chế giải quyết tranh chấp/ khiếu nại</a></li>
+              <li><a href="chinh-sach-bao-mat.html#thanh-toan">Chính sách bảo mật thanh toán</a></li>
+              <li><a href="#">Chính sách đổi trả và kiểm hàng</a></li>
+              <li><a href="#">Điều kiện vận chuyển và giao nhận</a></li>
+              <li><a href="#">Phương thức thanh toán</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="container">
+          <span>© 2026 QKA — Nền tảng đặt vé Concert &amp; Sự kiện chính thức.</span>
+          <nav aria-label="Liên kết cuối trang">
+            <a href="index.html">Trang chủ</a><a href="index.html#section-concerts">Concert</a><a href="index.html#section-events">Sự kiện</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  <script src="js/data.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/yeu-thich.js"></script>
+  <script src="js/ve-cua-toi.js"></script>
+  <script src="js/chuong-trinh.js"></script>
+  </body>
+</html>

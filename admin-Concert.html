@@ -6,8 +6,9 @@
     <title>Admin – Quản lý Concert — QKA</title>
     <link rel="icon" type="image/png" href="images/qka-logo-navy.png" />
     <link rel="stylesheet" href="css/admin.css" />
+    <script src="js/phien-admin.js"></script>
   </head>
-  <body class="qka-admin">
+  <body data-group="concert" class="qka-admin">
     <div class="admin">
       <!-- ===== Menu trái (giống nhau ở mọi trang admin, chỉ đổi aria-current) ===== -->
       <aside class="sidebar">
@@ -30,7 +31,7 @@
               <span class="avatar" aria-hidden="true">AD</span>
               <div><strong>Quản trị viên QKA</strong><span>admin@email.com</span></div>
             </div>
-            <a href="Login.html" class="sidebar-logout"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></svg>Đăng xuất</a>
+            <a href="Login.html#dang-nhap" class="sidebar-logout"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></svg>Đăng xuất</a>
           </div>
         </div>
       </aside>
@@ -113,5 +114,7 @@
         </div>
       </section>
     </div>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
   </body>
 </html>

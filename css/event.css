@@ -1,0 +1,108 @@
+/* =========================================================
+   event.css – DANH SÁCH (concert.html, su-kien.html)
+             + CHI TIẾT (chi-tiet-concert.html, chi-tiet-su-kien.html)
+   ========================================================= */
+
+/* ---------- Banner đầu trang danh sách ---------- */
+.list-banner {
+  margin-top: 28px; border-radius: 22px; padding: 32px 36px; color: #fff;
+  background: linear-gradient(120deg, var(--navy), #1E4E78);
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.list-banner .crumbs, .list-banner .crumbs a { color: #A7C1D4; }
+.list-banner .crumbs [aria-current="page"] { color: #fff; }
+.list-banner__title { display: flex; gap: 12px; align-items: center; margin: 10px 0 6px; font-size: 34px; font-weight: 800; }
+.list-banner__title .icon { width: 28px; height: 28px; color: var(--teal); }
+.list-banner__sub { font-size: 15px; color: #D2E0EA; }
+.list-banner__count { font-size: 15px; font-weight: 700; background: rgba(255, 255, 255, 0.12); padding: 8px 16px; border-radius: 999px; }
+
+.list-body { padding-top: 24px; display: flex; flex-direction: column; gap: 28px; }
+.filter-panel { border-radius: 18px; background: #fff; border: 1px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.filter-panel__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.filter-panel__top .select { width: auto; }
+.filter-panel .chips { padding-top: 12px; border-top: 1px solid var(--line-soft); }
+
+/* ---------- Chi tiết: phần trên ---------- */
+.detail-top { padding-top: 24px; display: flex; flex-direction: column; gap: 20px; }
+.detail-hero { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+.detail-poster { width: 380px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; box-shadow: 0 20px 40px -16px rgba(15, 41, 66, 0.35); }
+.detail-info { flex: 1 1 440px; display: flex; flex-direction: column; gap: 18px; }
+.detail-info__tags { display: flex; gap: 8px; }
+.detail-info__title { font-size: 36px; line-height: 1.2; font-weight: 800; color: var(--ink); }
+.meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.meta-item { display: flex; gap: 12px; align-items: flex-start; }
+.meta-item__icon { width: 40px; height: 40px; border-radius: 12px; background: var(--soft); color: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.meta-item dt { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted-2); }
+.meta-item dd { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+
+.buy-box { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+.buy-box__price { flex: 1; }
+.buy-box__label { display: block; font-size: 12px; font-weight: 600; color: var(--muted-2); }
+.buy-box__price .price { font-size: 24px; }
+.buy-box .btn--lg { height: 48px; min-height: 48px; }
+
+/* ---------- Chi tiết: 2 cột ---------- */
+.detail-layout { padding-top: 32px; display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+.detail-main { flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.detail-side { flex: 2 1 360px; display: flex; flex-direction: column; gap: 24px; }
+.prose p { font-size: 15px; line-height: 1.75; color: #334155; }
+.prose p + p { margin-top: 10px; }
+.notes { list-style: disc; padding-left: 20px; font-size: 14px; line-height: 1.9; color: #334155; }
+.venue-line { font-size: 15px; margin-bottom: 12px; }
+
+/* Ô bản đồ (thay bằng <iframe> Google Maps khi có link) */
+.map-box {
+  height: 200px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: 14px;
+  background: repeating-linear-gradient(45deg, var(--soft), var(--soft) 12px, #E2EBF2 12px, #E2EBF2 24px);
+}
+
+/* Sơ đồ khu vực concert */
+.zone-map {
+  display: grid; grid-template-columns: 1fr 2fr 1fr; grid-template-rows: 44px 64px 64px; gap: 8px;
+  padding: 16px; border-radius: 16px; background: #F8FAFC; border: 1px solid var(--line);
+}
+.zone { border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; }
+.zone--stage { background: var(--ink); letter-spacing: 0.2em; }
+.zone--svip { background: var(--navy); }
+.zone--vip { background: #355670; }
+.zone--cat1 { background: #6B8BAE; grid-row: 1 / 4; grid-column: 1; }
+.zone--cat2 { background: #A9C1D9; color: var(--navy); grid-row: 1 / 4; grid-column: 3; }
+
+/* Bảng loại vé */
+.tier-list { display: flex; flex-direction: column; }
+.tier-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.tier-row__dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+.tier-row__name { flex: 1; }
+.tier-row__name strong { display: block; font-weight: 800; color: var(--ink); }
+.tier-row__name span { font-size: 13px; color: var(--muted-2); }
+.tier-row .price { width: 120px; text-align: right; }
+.dot-svip { background: var(--navy); } .dot-vip { background: #355670; } .dot-cat1 { background: #6B8BAE; } .dot-cat2 { background: #A9C1D9; }
+.side-note { margin-top: 10px; font-size: 13px; color: var(--muted-2); text-align: center; }
+
+/* Vé đồng hạng (sự kiện) */
+.ticket-one { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: var(--soft); }
+.ticket-one__icon { width: 44px; height: 44px; border-radius: 12px; background: #fff; color: var(--navy); display: flex; align-items: center; justify-content: center; }
+.ticket-one__name { flex: 1; }
+.ticket-one__name strong { display: block; font-weight: 800; color: var(--ink); }
+.ticket-one__name span { font-size: 13px; color: var(--muted); }
+.stock { margin-top: 14px; }
+.stock__row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.stock__bar { height: 8px; border-radius: 99px; background: var(--line); }
+.stock__bar span { display: block; height: 8px; border-radius: 99px; background: var(--navy); }
+.detail-side .btn--block { margin-top: 18px; }
+
+.related { padding-top: 40px; }
+
+@media (max-width: 900px) {
+  .detail-poster { width: 100%; max-width: 380px; }
+  .detail-info__title { font-size: 28px; }
+}
+@media (max-width: 640px) {
+  .list-banner { padding: 24px 20px; }
+  .list-banner__title { font-size: 26px; }
+  .meta-grid { grid-template-columns: 1fr; }
+}
+
+/* Hiện đúng chương trình theo liên kết từ trang chủ. */
+.program {display:none;scroll-margin-top:116px}
+.program:target, .main:not(:has(.program:target)) > .program:first-child {display:block}

@@ -6,8 +6,9 @@
     <title>Admin – Đơn vé — QKA</title>
     <link rel="icon" type="image/png" href="images/qka-logo-navy.png" />
     <link rel="stylesheet" href="css/admin.css" />
+    <script src="js/phien-admin.js"></script>
   </head>
-  <body class="qka-admin">
+  <body data-group="event" class="qka-admin">
     <div class="admin">
       <!-- ===== Menu trái (giống nhau ở mọi trang admin, chỉ đổi aria-current) ===== -->
       <aside class="sidebar">
@@ -30,7 +31,7 @@
               <span class="avatar" aria-hidden="true">AD</span>
               <div><strong>Quản trị viên QKA</strong><span>admin@email.com</span></div>
             </div>
-            <a href="Login.html" class="sidebar-logout"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></svg>Đăng xuất</a>
+            <a href="Login.html#dang-nhap" class="sidebar-logout"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></svg>Đăng xuất</a>
           </div>
         </div>
       </aside>
@@ -61,41 +62,9 @@
               <tbody>
                 <tr>
                   <td><span class="code">#QKA1048</span></td>
-                  <td><strong>Nguyễn Văn A</strong><span class="sub">vana@email.com</span></td>
+                  <td><strong>Khách hàng</strong><span class="sub">khachhang@email.com</span></td>
                   <td><div class="ev-cell"><img src="images/posters/hien-dien.png" alt="" /><div><strong>UPRIZE Concert: Hiện Diện</strong><span class="sub">CAT 1 × 2</span></div></div></td>
                   <td class="num"><span class="price">3.600.000 ₫</span></td>
-                  <td><span class="badge badge--green">Đã thanh toán</span></td>
-                  <td class="num"><div class="row-actions"><a href="#" class="btn btn--sm">Xem</a><a href="#" class="btn btn--sm btn--danger">Hủy</a></div></td>
-                </tr>
-                <tr>
-                  <td><span class="code">#QKA1047</span></td>
-                  <td><strong>Trần Thị B</strong><span class="sub">thib@email.com</span></td>
-                  <td><div class="ev-cell"><img src="images/posters/so-what.png" alt="" /><div><strong>UPRIZE 1st EP: SOOOOOO WHAT!!</strong><span class="sub">Vé đồng hạng × 1</span></div></div></td>
-                  <td class="num"><span class="price">990.000 ₫</span></td>
-                  <td><span class="badge badge--orange">Chờ thanh toán</span></td>
-                  <td class="num"><div class="row-actions"><a href="#" class="btn btn--sm">Xem</a><a href="#" class="btn btn--sm btn--danger">Hủy</a></div></td>
-                </tr>
-                <tr>
-                  <td><span class="code">#QKA1046</span></td>
-                  <td><strong>Lê Minh C</strong><span class="sub">minhc@email.com</span></td>
-                  <td><div class="ev-cell"><img src="images/posters/kosmik.png" alt="" /><div><strong>KOSMIK Live Concert</strong><span class="sub">VIP × 1</span></div></div></td>
-                  <td class="num"><span class="price">2.500.000 ₫</span></td>
-                  <td><span class="badge badge--green">Đã thanh toán</span></td>
-                  <td class="num"><div class="row-actions"><a href="#" class="btn btn--sm">Xem</a><a href="#" class="btn btn--sm btn--danger">Hủy</a></div></td>
-                </tr>
-                <tr>
-                  <td><span class="code">#QKA1045</span></td>
-                  <td><strong>Phạm Thu D</strong><span class="sub">thud@email.com</span></td>
-                  <td><div class="ev-cell"><img src="images/posters/bao-tang-pho.png" alt="" /><div><strong>Bảo Tàng Phở</strong><span class="sub">Vé đồng hạng × 3</span></div></div></td>
-                  <td class="num"><span class="price">360.000 ₫</span></td>
-                  <td><span class="badge badge--red">Đã hủy</span></td>
-                  <td class="num"><div class="row-actions"><a href="#" class="btn btn--sm">Xem</a></div></td>
-                </tr>
-                <tr>
-                  <td><span class="code">#QKA1044</span></td>
-                  <td><strong>Võ Quốc E</strong><span class="sub">quoce@email.com</span></td>
-                  <td><div class="ev-cell"><img src="images/posters/dong-chay-thanh-am.png" alt="" /><div><strong>Dòng Chảy Thanh Âm</strong><span class="sub">Hạng B × 4</span></div></div></td>
-                  <td class="num"><span class="price">2.800.000 ₫</span></td>
                   <td><span class="badge badge--green">Đã thanh toán</span></td>
                   <td class="num"><div class="row-actions"><a href="#" class="btn btn--sm">Xem</a><a href="#" class="btn btn--sm btn--danger">Hủy</a></div></td>
                 </tr>
@@ -104,10 +73,12 @@
           </div>
           <div class="pager">
             <p class="pager-info">Hiển thị 1–5 trong 1.326 đơn</p>
-            <nav class="pager-list" aria-label="Phân trang"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a></nav>
+            
           </div>
         </section>
       </main>
     </div>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
   </body>
 </html>
